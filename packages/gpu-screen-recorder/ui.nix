@@ -12,7 +12,7 @@ stdenv.mkDerivation {
   version = "1.12.5";
   src = fetchGit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
-    rev = "9bb550c3263c329aa9cd60617782ec1f20721c7a";
+    rev = "a37ddc3ef3bf8a99b139a7534581d56c33b87ec5";
     ref = "master";
     submodules = true;
   };
