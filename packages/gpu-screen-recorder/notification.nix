@@ -7,7 +7,7 @@ stdenv.mkDerivation {
   version = "1.3.3";
   src = fetchGit {
     url = "https://repo.dec05eba.com/gpu-screen-recorder-notification";
-    rev = "cc7913385cf563bec62224687971005ee594c118";
+    rev = "039792016770a501dff9028d8d30aae521c4dc69";
     ref = "master";
     submodules = true;
   };
