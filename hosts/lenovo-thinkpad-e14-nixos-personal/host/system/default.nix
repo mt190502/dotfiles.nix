@@ -9,9 +9,9 @@
         driver = pkgs.libfprint-2-tod1-elan;
       };
     };
-    scx = {
-      scheduler = "scx_lavd";
-      extraArgs = [ "--autopower" ];
+    scx-loader.config = {
+      default_sched = "scx_lavd";
+      scheds.scx_lavd.auto_mode = [ "--autopower" ];
     };
     tlp.settings = {
       PCIE_ASPM_ON_BAT = "powersave";

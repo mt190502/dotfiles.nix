@@ -1,3 +1,3 @@
 {
-  services.scx.enable = false;
+  services.scx-loader.enable = false;
 }
