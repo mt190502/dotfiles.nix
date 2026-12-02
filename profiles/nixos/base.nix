@@ -121,9 +121,9 @@
       enable = true;
       interval = "weekly";
     };
-    scx = {
+    scx-loader = {
       enable = lib.mkDefault true;
-      scheduler = lib.mkDefault "scx_bpfland";
+      config.default_sched = lib.mkDefault "scx_bpfland";
     };
   };
   time = {

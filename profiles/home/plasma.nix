@@ -245,10 +245,6 @@
         wallpaperBackground.blur = true;
         wallpaperFillMode = "stretch";
         widgetStyle = "breeze";
-        windowDecorations = {
-          library = "org.kde.breeze";
-          theme = "Breeze";
-        };
       };
     };
   };

@@ -6,10 +6,14 @@
 }:
 
 let
-  cfg = osConfig.programs.gpu-screen-recorder.ui;
+  gsr = osConfig.programs.gpu-screen-recorder;
+  cfg = gsr.ui;
   package = cfg.package.override {
+    gpu-screen-recorder = gsr.package.override {
+      inherit (osConfig.security) wrapperDir;
+    };
+    gpu-screen-recorder-notification = cfg.notifPackage;
     inherit (osConfig.security) wrapperDir;
-    gpu-screen-recorder-notification = cfg.notificationPackage;
   };
 
   valueType = lib.types.oneOf [

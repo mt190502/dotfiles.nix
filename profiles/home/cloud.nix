@@ -3,6 +3,7 @@
 ## ------------------------------------------------------------------------------------ ##
 {
   config,
+  inputs,
   lib,
   pkgs,
   pkgs-unstable,
@@ -10,6 +11,16 @@
 }:
 
 let
+  awscli2-extended = pkgs.symlinkJoin {
+    name = "awscli2-extended-${pkgs.awscli2.version}";
+    paths = [ pkgs.awscli2 ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/aws \
+        --prefix PATH : ${lib.makeBinPath [ pkgs.ssm-session-manager-plugin ]}
+    '';
+    inherit (pkgs.awscli2) meta;
+  };
   gke-plugins = pkgs.google-cloud-sdk.withExtraComponents (
     with pkgs.google-cloud-sdk.components;
     [
@@ -30,7 +41,7 @@ rec {
       talosctl
     ])
     ++ (with pkgs; [
-      awscli2
+      awscli2-extended
       eks-node-viewer
       gke-plugins
       k0sctl
@@ -46,13 +57,15 @@ rec {
       kubetail
       kustomize
       kustomize-sops
-      minikube
       opentofu
       packer
       tofu-ls
       skopeo
       terraform
       terragrunt
+    ])
+    ++ (with inputs.self.packages.${pkgs.stdenv.hostPlatform.system}; [
+      minikube
     ]);
 
   #########################################

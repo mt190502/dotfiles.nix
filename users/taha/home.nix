@@ -55,7 +55,6 @@ in
       gcolor3
       gnome-calculator
       gnome-clocks
-      gnome-icon-theme
       gnome-tweaks
       handbrake
       hicolor-icon-theme

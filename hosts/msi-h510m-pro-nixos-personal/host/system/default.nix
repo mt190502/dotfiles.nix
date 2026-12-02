@@ -31,6 +31,6 @@
       ];
     };
   };
-  services.scx.scheduler = "scx_lavd";
+  services.scx-loader.config.default_sched = "scx_lavd";
   xdg.autostart.enable = true;
 }

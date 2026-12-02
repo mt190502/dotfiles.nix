@@ -45,6 +45,7 @@
     };
   };
   config = {
+    home.pointerCursor.enable = lib.mkIf config.stylix.enable true;
     fontcfg = lib.mkForce {
       monospace = {
         inherit (config.stylix.fonts.monospace) name package;
