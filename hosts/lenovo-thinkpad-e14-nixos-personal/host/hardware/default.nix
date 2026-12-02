@@ -12,10 +12,7 @@ rec {
       enable = true;
       enable32Bit = true;
     };
-    logitech.wireless = {
-      enable = true;
-      enableGraphical = true;
-    };
+    logitech.wireless.enable = true;
   };
   services.udev = {
     extraHwdb = ''

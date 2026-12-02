@@ -21,6 +21,7 @@
     "podman"
     "plasma"
     "printer"
+    "solaar"
     "steam"
     "tlp"
   ];

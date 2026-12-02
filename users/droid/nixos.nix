@@ -15,6 +15,7 @@
   users.users.droid = {
     shell = pkgs.fish;
     hashedPasswordFile = config.sops.secrets."droid/shadow".path;
+    initialHashedPassword = lib.mkForce null;
     isNormalUser = true;
     extraGroups = [
       "audio"
