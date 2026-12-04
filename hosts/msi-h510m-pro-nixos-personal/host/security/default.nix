@@ -1,6 +1,9 @@
 {
   security = {
-    polkit.enable = true;
+    polkit = {
+      enable = true;
+      enablePkexecWrapper = true;
+    };
     pam.services = {
       "mate-polkit".enable = true;
       "swaylock".enable = true;
