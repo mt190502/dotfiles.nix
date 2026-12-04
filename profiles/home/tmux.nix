@@ -53,8 +53,8 @@ in
       bind-key -n C-S-Right  split-pane    -h
       bind-key -n C-S-Up     split-pane    -v
       bind-key -n C-S-Down   split-pane    -v
-      bind-key -n Home       send Escape   "OH"
-      bind-key -n End        send Escape   "OF"
+      bind-key -n Home       send Escape   "[H"
+      bind-key -n End        send Escape   "[F"
       bind-key -n C-t        new-window
       bind-key -n C-w        kill-window
       bind-key -n C-Tab      next-window
