@@ -58,8 +58,10 @@ in
   imports = [ inputs.sops-nix.darwinModules.sops ];
   sops = {
     defaultSopsFormat = "binary";
-    age.keyFile = "/etc/sops/age/keys.txt";
-    age.generateKey = true;
+    age = {
+      keyFile = "/etc/sops/age/keys.txt";
+      generateKey = true;
+    };
     secrets = globalAliases // processUserPasswords;
   };
 }

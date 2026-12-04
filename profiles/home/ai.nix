@@ -122,10 +122,6 @@ in
     inputs.self.homeModules.work-mcp
   ];
 
-  home.packages = [
-    inputs.yazi-agent.packages.${pkgs.stdenv.hostPlatform.system}.tokscale
-  ];
-
   programs = {
     ########################################
     #
@@ -732,6 +728,9 @@ in
     };
   };
   home = {
+    packages = [
+      inputs.yazi-agent.packages.${pkgs.stdenv.hostPlatform.system}.tokscale
+    ];
     sessionVariables.OPENCODE_CONFIG_DIR = "${config.home.homeDirectory}/.config/opencode/config.d";
     file = {
       "${config.programs.yazi-agent.settings.configDir}/AGENTS.md".text = commonContext;

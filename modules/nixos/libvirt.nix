@@ -7,9 +7,11 @@
       buildInputs = old.buildInputs ++ [ pkgs.libayatana-appindicator ];
     });
   };
-  virtualisation.libvirtd = {
-    enable = true;
-    qemu.package = pkgs.qemu_kvm;
+  virtualisation = {
+    libvirtd = {
+      enable = true;
+      qemu.package = pkgs.qemu_kvm;
+    };
+    spiceUSBRedirection.enable = true;
   };
-  virtualisation.spiceUSBRedirection.enable = true;
 }

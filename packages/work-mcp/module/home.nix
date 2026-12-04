@@ -134,11 +134,13 @@ in
     (lib.mkIf cfg.enable (
       lib.mkMerge [
         {
-          home.packages = [ cfg.package ];
+          home = {
+            packages = [ cfg.package ];
 
-          home.activation.workMcpWorkRoot = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-            mkdir -p "${cfg.workRoot}"
-          '';
+            activation.workMcpWorkRoot = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+              mkdir -p "${cfg.workRoot}"
+            '';
+          };
         }
 
         (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {

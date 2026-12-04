@@ -9,7 +9,6 @@ let
   arch = pkgs.stdenv.hostPlatform.system;
 in
 {
-  programs.home-manager.enable = true;
   home = {
     ########################################
     #
@@ -75,6 +74,7 @@ in
   #
   ########################################
   programs = {
+    home-manager.enable = true;
     git.settings = rec {
       user = {
         name = "Taha";

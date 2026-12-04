@@ -1,7 +1,6 @@
 { pkgs, pkgs-unstable, ... }:
 
 {
-  programs.home-manager.enable = true;
   home = {
     ########################################
     #
@@ -59,6 +58,7 @@
   ########################################
   preferences.desktopenv = "none";
   programs = {
+    home-manager.enable = true;
     git.settings = rec {
       user = {
         name = "Taha";

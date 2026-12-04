@@ -75,9 +75,11 @@ let
       modules = [
         inputs.home-manager.nixosModules.home-manager
         {
-          home-manager.sharedModules = homeModules;
-          home-manager.extraSpecialArgs = {
-            hostPlatform = cfg.platform;
+          home-manager = {
+            sharedModules = homeModules;
+            extraSpecialArgs = {
+              hostPlatform = cfg.platform;
+            };
           };
         }
         ./${name}
@@ -108,8 +110,9 @@ let
       homeModules = map (m: inputs.self.homeModules.${m} or { }) defaultHomeModules;
       hostConfig = {
         nix.settings = cfg.nixSettings or { };
-        system.primaryUser = cfg.primaryUser;
-        system.stateVersion = cfg.stateVersion;
+        system = {
+          inherit (cfg) primaryUser stateVersion;
+        };
       };
     in
     inputs.nix-darwin.lib.darwinSystem {
@@ -123,9 +126,11 @@ let
         inputs.home-manager.darwinModules.default
         inputs.nix-index-database.darwinModules.nix-index
         {
-          home-manager.sharedModules = homeModules;
-          home-manager.extraSpecialArgs = {
-            hostPlatform = cfg.platform;
+          home-manager = {
+            sharedModules = homeModules;
+            extraSpecialArgs = {
+              hostPlatform = cfg.platform;
+            };
           };
         }
         ./${name}

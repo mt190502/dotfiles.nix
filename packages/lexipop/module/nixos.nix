@@ -40,11 +40,13 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    users.groups.${cfg.group} = { };
+    users = {
+      groups.${cfg.group} = { };
 
-    users.users = lib.genAttrs cfg.users (_: {
-      extraGroups = [ cfg.group ];
-    });
+      users = lib.genAttrs cfg.users (_: {
+        extraGroups = [ cfg.group ];
+      });
+    };
 
     # Hand ONLY pointing devices to the group; keyboards stay root/input-only.
     # udev cannot OR different keys in one match, so one rule per key. Anything

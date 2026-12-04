@@ -100,15 +100,17 @@ in
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
       {
-        home.packages = [ cfg.package ];
+        home = {
+          packages = [ cfg.package ];
 
-        # Runs inside every home-manager activation, right after files/links are
-        # written. If sops (or anything else) left a SYMLINK at a live auth.json
-        # path, convert it into a real regular file (freshest of
-        # live/backup/seed/sops wins) so refreshed tokens can never be clobbered.
-        home.activation.apiAuthDetach = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-          ${cfg.package}/bin/api-auth-sync migrate || echo "api-auth-sync: migration needs attention; inspect credentials before using AI tools" >&2
-        '';
+          # Runs inside every home-manager activation, right after files/links are
+          # written. If sops (or anything else) left a SYMLINK at a live auth.json
+          # path, convert it into a real regular file (freshest of
+          # live/backup/seed/sops wins) so refreshed tokens can never be clobbered.
+          activation.apiAuthDetach = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+            ${cfg.package}/bin/api-auth-sync migrate || echo "api-auth-sync: migration needs attention; inspect credentials before using AI tools" >&2
+          '';
+        };
       }
 
       (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
@@ -129,26 +131,28 @@ in
       })
 
       (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
-        systemd.user.services.api-auth-refresh = {
-          Unit = {
-            Description = "Refresh API OAuth tokens";
-            After = [ "sops-nix.service" ];
+        systemd.user = {
+          services.api-auth-refresh = {
+            Unit = {
+              Description = "Refresh API OAuth tokens";
+              After = [ "sops-nix.service" ];
+            };
+            Service = {
+              Type = "oneshot";
+              ExecStart = "${cfg.package}/bin/api-auth-sync refresh";
+            };
           };
-          Service = {
-            Type = "oneshot";
-            ExecStart = "${cfg.package}/bin/api-auth-sync refresh";
-          };
-        };
 
-        systemd.user.timers.api-auth-refresh = {
-          Unit.Description = "Periodically refresh API OAuth tokens";
-          Timer = {
-            OnBootSec = "10min";
-            OnUnitActiveSec = "6h";
-            RandomizedDelaySec = "20min";
-            Persistent = true;
+          timers.api-auth-refresh = {
+            Unit.Description = "Periodically refresh API OAuth tokens";
+            Timer = {
+              OnBootSec = "10min";
+              OnUnitActiveSec = "6h";
+              RandomizedDelaySec = "20min";
+              Persistent = true;
+            };
+            Install.WantedBy = [ "timers.target" ];
           };
-          Install.WantedBy = [ "timers.target" ];
         };
       })
     ]

@@ -380,8 +380,10 @@ in
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
       {
-        home.packages = [ cfg.package ];
-        home.file.".config/lexipop/config.json".source = configJson;
+        home = {
+          packages = [ cfg.package ];
+          file.".config/lexipop/config.json".source = configJson;
+        };
       }
 
       (lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && cfg.systemd.enable) {

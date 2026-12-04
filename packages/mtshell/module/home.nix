@@ -1179,43 +1179,47 @@ in
       {
         home.packages = [ barPackage ] ++ lib.optional cfg.notifier.enable notifierPackage;
 
-        services.swaync.enable = lib.mkForce false;
-        services.mako.enable = lib.mkForce false;
-
-        systemd.user.services.mtshell-bar = lib.mkIf cfg.bar.enable {
-          Unit = {
-            Description = "MTShell bar";
-            PartOf = [ "graphical-session.target" ];
-            After = [ "graphical-session.target" ];
-            StartLimitIntervalSec = "30s";
-            StartLimitBurst = 3;
-          };
-          Service = {
-            ExecStartPre = "${lib.getExe' pkgs.bash "bash"} -c 'for i in 1 2 3 4 5; do ${lib.getExe' pkgs.networkmanager "nmcli"} general status >/dev/null 2>&1 && exit 0; ${lib.getExe' pkgs.coreutils "sleep"} 1; done; exit 0'";
-            ExecStart = "${lib.getExe' pkgs.util-linux "flock"} --nonblock %t/mtshell-bar.lock ${barPackage}/bin/mtshell-bar";
-            Restart = "on-failure";
-            RestartSec = "5s";
-            RestartPreventExitStatus = 255;
-            KillMode = "control-group";
-          };
-          Install = {
-            WantedBy = [ "graphical-session.target" ];
-          };
+        services = {
+          swaync.enable = lib.mkForce false;
+          mako.enable = lib.mkForce false;
         };
 
-        systemd.user.services.mtshell-notifier = lib.mkIf cfg.notifier.enable {
-          Unit = {
-            Description = "MTShell notifier";
-            PartOf = [ "graphical-session.target" ];
-            After = [ "graphical-session.target" ];
+        systemd.user.services = {
+          mtshell-bar = lib.mkIf cfg.bar.enable {
+            Unit = {
+              Description = "MTShell bar";
+              PartOf = [ "graphical-session.target" ];
+              After = [ "graphical-session.target" ];
+              StartLimitIntervalSec = "30s";
+              StartLimitBurst = 3;
+            };
+            Service = {
+              ExecStartPre = "${lib.getExe' pkgs.bash "bash"} -c 'for i in 1 2 3 4 5; do ${lib.getExe' pkgs.networkmanager "nmcli"} general status >/dev/null 2>&1 && exit 0; ${lib.getExe' pkgs.coreutils "sleep"} 1; done; exit 0'";
+              ExecStart = "${lib.getExe' pkgs.util-linux "flock"} --nonblock %t/mtshell-bar.lock ${barPackage}/bin/mtshell-bar";
+              Restart = "on-failure";
+              RestartSec = "5s";
+              RestartPreventExitStatus = 255;
+              KillMode = "control-group";
+            };
+            Install = {
+              WantedBy = [ "graphical-session.target" ];
+            };
           };
-          Service = {
-            ExecStart = "${notifierPackage}/bin/mtshell-notifier";
-            Restart = "on-failure";
-            RestartSec = "3s";
-          };
-          Install = {
-            WantedBy = [ "graphical-session.target" ];
+
+          mtshell-notifier = lib.mkIf cfg.notifier.enable {
+            Unit = {
+              Description = "MTShell notifier";
+              PartOf = [ "graphical-session.target" ];
+              After = [ "graphical-session.target" ];
+            };
+            Service = {
+              ExecStart = "${notifierPackage}/bin/mtshell-notifier";
+              Restart = "on-failure";
+              RestartSec = "3s";
+            };
+            Install = {
+              WantedBy = [ "graphical-session.target" ];
+            };
           };
         };
       }

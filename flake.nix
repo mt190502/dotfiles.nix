@@ -61,8 +61,10 @@
     };
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
     };
     pre-commit-hooks = {
       url = "github:cachix/git-hooks.nix";
@@ -86,8 +88,10 @@
     };
     yazi-agent = {
       url = "git+https://src.krea.to/kreato/yazi";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        home-manager.follows = "home-manager";
+      };
     };
     zmem = {
       url = "github:xeome/zmem";
