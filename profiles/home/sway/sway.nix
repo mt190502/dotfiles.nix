@@ -346,10 +346,6 @@ in
           { app_id = "com.nextcloud.desktopclient.nextcloud"; }
           { app_id = "com.usebottles.bottles"; }
           { app_id = "evolution-alarm-notify"; }
-          {
-            app_id = "flameshot";
-            title = "flameshot";
-          }
           { app_id = "nm-connection-editor$"; }
           { app_id = "org.freedesktop.impl.portal.desktop.kde"; }
           { app_id = "org.gnome.Calculator"; }
@@ -423,7 +419,6 @@ in
       hide_edge_borders --i3                                              none
 
       #~~~ window rules
-      for_window [app_id="flameshot" title="flameshot"]                   fullscreen disable, move absolute position 0 0
       for_window [shell="xwayland"]                                       title_format "[X] %title", border pixel 8
       for_window [app_id="${termid}" title="${config.preferences.mediaplayer}"]                       resize set 50ppt 35ppt, floating enable
       for_window [app_id="${termid}" title="wttr.in"]                       resize set 48ppt 65ppt, floating enable

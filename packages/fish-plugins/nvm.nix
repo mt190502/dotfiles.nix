@@ -1,8 +1,0 @@
-{ pkgs, ... }:
-
-pkgs.fetchFromGitHub {
-  owner = "jorgebucaran";
-  repo = "nvm.fish";
-  rev = "2.2.18";
-  sha256 = "sha256-GTEkCm+OtxMS3zJI5gnFvvObkrpepq1349/LcEPQRDo=";
-}

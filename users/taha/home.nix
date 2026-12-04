@@ -28,7 +28,6 @@ in
     ++ (with inputs.self.packages.${arch}; [
       ark
       dolphin
-      flameshot
       jetbrains-toolbox
       okular
       setup-devenv

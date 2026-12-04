@@ -21,7 +21,7 @@ A modular, cross-platform Nix configuration using flake-parts. Supports NixOS, m
 │   │   └── scripts/           # User scripts with substitution support
 │   ├── nixos/                 # NixOS modules
 │   └── flake-module.nix       # Module builder
-├── packages/                  # Custom packages (dolphin, flameshot, jetbrains-toolbox, etc.)
+├── packages/                  # Custom packages (dolphin, jetbrains-toolbox, etc.)
 │   └── flake-module.nix       # Package builder
 ├── profiles/                  # Configuration bundles
 │   ├── home/                  # Home-manager profiles (ai, cloud, development, sway, etc.)
