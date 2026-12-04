@@ -22,6 +22,16 @@ jobs:
         with:
           nix_path: nixpkgs=channel:nixos-unstable
 
+      - name: Relock changed flake inputs
+        env:
+          BASE_REF: origin/${{ github.base_ref }}
+        run: |
+          if git diff --quiet "$BASE_REF" HEAD -- flake.nix; then
+            echo "flake.nix unchanged"
+            exit 0
+          fi
+          nix flake lock
+
       - name: Fix hashes
         env:
           BASE_REF: origin/${{ github.base_ref }}

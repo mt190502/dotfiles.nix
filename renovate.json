@@ -80,9 +80,35 @@
       "datasourceTemplate": "git-refs",
       "depNameTemplate": "{{{packageName}}}",
       "description": "Commit-hash (digest) updates run weekly, since git-refs cannot do age-based checks"
+    },
+    {
+      "customType": "regex",
+      "description": "Release-branch refs of flake inputs, e.g. nixos-26.11, release-26.11, nix-darwin-26.11, android-17",
+      "managerFilePatterns": ["flake.nix"],
+      "matchStrings": [
+        "url\\s*=\\s*\"github:(?<depName>[^/\"]+/[^/\"]+)/(?<currentValue>(?:nixos|release|nix-darwin|android)-\\d+(?:\\.\\d+)?)\""
+      ],
+      "datasourceTemplate": "git-refs",
+      "packageNameTemplate": "https://github.com/{{{depName}}}",
+      "versioningTemplate": "regex:^(?<compatibility>nixos|release|nix-darwin|android)-(?<major>\\d+)(?:\\.(?<minor>\\d+))?$"
+    },
+    {
+      "customType": "regex",
+      "description": "Tag refs of flake inputs, e.g. github:nix-community/lanzaboote/v1.2.0",
+      "managerFilePatterns": ["flake.nix"],
+      "matchStrings": [
+        "url\\s*=\\s*\"github:(?<depName>[^/\"]+/[^/\"]+)/(?<currentValue>v\\d+\\.\\d+\\.\\d+)\""
+      ],
+      "datasourceTemplate": "github-tags"
     }
   ],
   "packageRules": [
+    {
+      "description": "Move the NixOS release inputs together: nixpkgs, nix-darwin, home-manager, nixvim and stylix must follow the same release",
+      "matchFileNames": [ "flake.nix" ],
+      "matchCurrentValue": "/^(nixos|release|nix-darwin)-\\d+\\.\\d+$/",
+      "groupName": "NixOS release"
+    },
     {
       "description": "Hash (digest) updates from git-refs run weekly on Sundays: the git-refs datasource has no release timestamps, so minimumReleaseAge cannot age-gate them",
       "matchDatasources": [ "git-refs" ],
