@@ -2,7 +2,6 @@
   config,
   osConfig,
   lib,
-  pkgs,
   ...
 }:
 
@@ -29,9 +28,6 @@ in
       };
     };
     startup = [
-      {
-        command = "${lib.getExe pkgs.solaar} -w hide";
-      }
       {
         command = "${onepass} --silent";
       }
