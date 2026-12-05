@@ -459,7 +459,7 @@ in
           effort = lib.mkDefault "high";
         };
         python = {
-          executable = "${lib.getExe pkgs.python3}";
+          executable = "${lib.getExe pkgs.python313}";
           uv = "${lib.getExe pkgs.uv}";
           verify = false;
         };
