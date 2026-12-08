@@ -20,10 +20,10 @@ in
       };
       "HDMI-A-4" = {
         mode = "1920x1080";
-        position = "0,0";
+        position = "0,360";
       };
-      "DP-2" = {
-        mode = "1920x1080";
+      "DP-3" = {
+        mode = "2560x1440";
         position = "1920,0";
       };
     };
