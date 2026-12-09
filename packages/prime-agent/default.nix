@@ -12,19 +12,19 @@ let
   sources = {
     x86_64-linux = {
       platform = "linux-x64";
-      hash = "sha256-g/sJEpv3jj5gJoISzXCTIWZZGxUYjKpwwbDvvMdiNeI=";
+      hash = "sha256-TQ73NClbkrCSkXiGL1SSJO+K2VH4fwP9rmmmWsiT2lY=";
     };
     aarch64-linux = {
       platform = "linux-arm64";
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-4Fa7kIfee/zqd4/Omu0pxSfpo9nPqRc1aq+oZ/xlYMk=";
     };
     x86_64-darwin = {
       platform = "darwin-x64";
-      hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+      hash = "sha256-DDKWEF9d6wCggZaFQ3mBKAcvns4KcRM/BqmWiJgdZY4=";
     };
     aarch64-darwin = {
       platform = "darwin-arm64";
-      hash = "sha256-B4yavVGZeO8n9kBDZ+N6KYEmfbR/G5W2CUDqf+bq2Lk=";
+      hash = "sha256-MJHHIPS7MrzGH1AUlvsI3ERwsarw4r/6PcMBbbI9Tlg=";
     };
   };
 in
