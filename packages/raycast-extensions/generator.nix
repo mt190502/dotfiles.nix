@@ -13,8 +13,8 @@ lib.genAttrs names (
       fetchFromGitHub {
         owner = "raycast";
         repo = "extensions";
-        rev = "554dc5ede05bdc6ca51ac0741b8b75ba7fc0616a";
-        sha256 = "sha256-XXU5FK8XBBgY/mdBXiX69HQNyVQ+yQr/IuWCXnSwIkw=";
+        rev = "a0ab0ea8f462b767429f466774209cea7b362999";
+        sha256 = "sha256-wAAPwTqLCuudoPualwn5w7LKK4/J1R/YHrMED+PX35w=";
         sparseCheckout = map (n: "/extensions/${n}") names;
       }
       + "/extensions/${name}";
