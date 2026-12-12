@@ -369,8 +369,6 @@ in
       ''
         if [ "$(tty)" = "/dev/tty1" ]
           export $(${pkgs.systemd}/lib/systemd/user-environment-generators/30-systemd-environment-d-generator)
-          export GNOME_KEYRING_CONTROL=/run/user/$(id -u)/keyring
-          export SSH_AUTH_SOCK=$GNOME_KEYRING_CONTROL/ssh
           ${getExe' pkgs.dbus "dbus-update-activation-environment"} --systemd --all
       ''
       + (

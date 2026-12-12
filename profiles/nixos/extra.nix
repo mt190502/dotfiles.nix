@@ -1,4 +1,9 @@
-{ inputs, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   environment.systemPackages =
@@ -35,9 +40,11 @@
   };
   services = {
     blueman.enable = true;
-    gnome.gnome-keyring.enable = true;
+    dbus.packages = with pkgs; [ gcr_3 ];
+    gnome.gnome-keyring.enable = lib.mkForce false;
     gvfs.enable = true;
     logrotate.checkConfig = false;
+    oo7.enable = true;
     openssh.enable = true;
     smartd.enable = true;
     upower.enable = true;

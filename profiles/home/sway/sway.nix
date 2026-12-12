@@ -63,7 +63,6 @@ in
       enable = true;
       variables = [
         "DISPLAY"
-        "GNOME_KEYRING_CONTROL"
         "LD_LIBRARY_PATH"
         "NIXOS_OZONE_WL"
         "PATH"

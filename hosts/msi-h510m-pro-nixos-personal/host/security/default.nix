@@ -7,7 +7,7 @@
     pam.services = {
       "mate-polkit".enable = true;
       "swaylock".enable = true;
-      "passwd".enableGnomeKeyring = true;
+      "passwd".oo7.enable = true;
     };
   };
 }

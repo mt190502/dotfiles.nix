@@ -60,7 +60,6 @@
         fontconfig
         foot
         git
-        gnome-keyring
         gpu-screen-recorder
         gtk
         kdeconnect
@@ -68,6 +67,7 @@
         mangohud
         mpv
         obs-studio
+        oo7
         rmpc
         solaar
         ssh
