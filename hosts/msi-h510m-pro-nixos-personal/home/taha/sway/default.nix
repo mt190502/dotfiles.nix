@@ -18,7 +18,7 @@ in
       "*" = {
         bg = "${config.stylix.image} fill";
       };
-      "HDMI-A-4" = {
+      "HDMI-A-1" = {
         mode = "1920x1080";
         position = "0,360";
       };
