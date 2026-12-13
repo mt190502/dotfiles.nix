@@ -607,11 +607,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797017673,
-        "narHash": "sha256-iymC29jMV29VhmTBraYRszDg0RDEN/sXHIOt4IYfLHE=",
+        "lastModified": 1797089183,
+        "narHash": "sha256-8pBgmprtVWV3hA7J31K7NwHl9W8G9B27mjrBEAHa/yM=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "66c57d8321982360dbdfea29dc7815778ae28b97",
+        "rev": "ff8c1669a92f2e940794464130164ea73ed8c9a6",
         "type": "github"
       },
       "original": {
@@ -836,11 +836,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797011676,
-        "narHash": "sha256-KXEAssYuJ2WRdhxEYNBnWWFpcAk7MFJwJxNb5y35FHc=",
+        "lastModified": 1797093872,
+        "narHash": "sha256-qGbmxE1eJOYSeCiJwKjpc6Szh4Fn/G4E13Gd55hGqew=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "50e7fb59e4cb12a3371e42eebfb392fe9ffc963d",
+        "rev": "4e81a34ecf6f8bb19dd28a404b2682af0ae7f6f3",
         "type": "github"
       },
       "original": {
@@ -1171,11 +1171,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797080519,
-        "narHash": "sha256-MJWNADz58Y9CY5CYSgTbdyssOBsoPIlDMC7SKkrcDQ8=",
+        "lastModified": 1797106577,
+        "narHash": "sha256-m5E+x60Ca5i3IAW2dmZfwJNlA/jebPFQKxmGzo0mNiM=",
         "ref": "refs/heads/main",
-        "rev": "77245b0c036a7a2c682473804b3ce53e32c46eef",
-        "revCount": 1965,
+        "rev": "81175508077d9f67fe86b95014fb89c88ae7f658",
+        "revCount": 1984,
         "type": "git",
         "url": "https://src.krea.to/kreato/yazi"
       },
