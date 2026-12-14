@@ -458,6 +458,41 @@ in
           model = lib.mkDefault "z-ai/glm-5.3-flash";
           effort = lib.mkDefault "high";
         };
+        preferences = {
+          autocomplete_max_visible = 10;
+          compaction_enabled = true;
+          mermaid = true;
+          steering_mode = "all";
+          follow_up_mode = "all";
+          transport = "auto";
+          request_retries = 2;
+          tree_filter_mode = "default";
+          history_mode = "tree";
+          profile_name = "Taha";
+          onboarding_shown = true;
+          notifications = {
+            awayOnly = false;
+            outputs = {
+              browser = true;
+              terminal = true;
+              gotify = {
+                enabled = true;
+                server = "https://ntfy.mtaha.dev";
+                titlesOnly = true;
+              };
+            };
+            matrix = lib.mapAttrs (_: on: { gotify = on; }) {
+              sandbox = true;
+              agent_blocked = true;
+              agent_input = true;
+              agent_done = true;
+              turn_finished = false;
+              turn_failed = true;
+              spec_review = true;
+            };
+          };
+        };
+        notifications.tokenFiles.gotify = config.sops.secrets."yazi-gotify".path;
         python = {
           executable = "${lib.getExe pkgs.python313}";
           uv = "${lib.getExe pkgs.uv}";
