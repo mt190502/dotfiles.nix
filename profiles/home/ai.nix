@@ -466,7 +466,7 @@ in
           follow_up_mode = "all";
           transport = "auto";
           request_retries = 2;
-          tree_filter_mode = "default";
+          tree_filter_mode = "user-only";
           history_mode = "tree";
           profile_name = osConfig.users.users.${config.home.username}.fullName or config.home.username;
           onboarding_shown = true;
