@@ -468,17 +468,22 @@ in
           request_retries = 2;
           tree_filter_mode = "default";
           history_mode = "tree";
-          profile_name = "Taha";
+          profile_name = osConfig.users.users.${config.home.username}.fullName or config.home.username;
           onboarding_shown = true;
           notifications = {
-            awayOnly = false;
+            awayOnly = true;
+            quietHours = {
+              enabled = true;
+              start = "23:00";
+              end = "08:00";
+            };
             outputs = {
               browser = true;
-              terminal = true;
+              terminal = false;
               gotify = {
                 enabled = true;
                 server = "https://ntfy.mtaha.dev";
-                titlesOnly = true;
+                titlesOnly = false;
               };
             };
             matrix = lib.mapAttrs (_: on: { gotify = on; }) {
