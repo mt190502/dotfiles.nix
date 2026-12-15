@@ -16,6 +16,14 @@ let
   systemctl = resolveTag "systemctl";
   systemdRun = lib.getExe' pkgs.systemd "systemd-run";
   lockHandler = resolveTag "systemd-lock-handler";
+  indexerExcludedPaths = map (p: "${config.home.homeDirectory}/${p}") [
+    ".local/state/yazi-agent"
+    ".local/share/Anki2"
+    ".local/share/bottles"
+    ".local/share/Steam"
+    ".local/share/containers"
+    ".local/share/docker"
+  ];
   settings = ''
     {
        "close_on_focus_loss": false,
@@ -133,6 +141,11 @@ let
              "preferences": {
                 "encryption": false,
                 "monitoring": true
+             }
+          },
+          "files": {
+             "preferences": {
+                "excludedIndexingPaths": ${builtins.toJSON indexerExcludedPaths}
              }
           },
           "core": {
