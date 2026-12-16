@@ -16,11 +16,11 @@
         "sf-pro": "sf-pro"
       },
       "locked": {
-        "lastModified": 1796425066,
-        "narHash": "sha256-Ario4ZmC/syFYx+gs7stsM8iP/Acx4jchGl1HEBoOyA=",
+        "lastModified": 1797375295,
+        "narHash": "sha256-lkA7OAiP1zpgw+FV0nOum5XlUjN2EdXEBcmbYf+xFls=",
         "owner": "Lyndeno",
         "repo": "apple-fonts.nix",
-        "rev": "f13d04924ddbcd32b55c0b461fa4209d1b324003",
+        "rev": "c6bd9b441f569d6d439c19183af9621bf00d5ac5",
         "type": "github"
       },
       "original": {
@@ -836,11 +836,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797267994,
-        "narHash": "sha256-pE17kWMafXLEPPWqnKJI7JBbLxuxdnA8SSkUrhmpEcs=",
+        "lastModified": 1797370063,
+        "narHash": "sha256-eUN58efT6bJOnL0VUJiKC3oiAhCUe/hc82OCrCYX+/o=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "4740c1e9f7ac4f135d7944780e1e891f5605a9cd",
+        "rev": "e26da0b6ef2c5113ebfbfb137d1df67d9804a19b",
         "type": "github"
       },
       "original": {
@@ -876,7 +876,7 @@
     "sf-compact": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-j4RtVtOB+bBOoNbIPSqqAmtU81heHNO2F1M6NAPjXuI=",
+        "narHash": "sha256-qnoFLrn5ubq5b1JarFdCOnVb3MFaiRrTYdDQVMMtj8E=",
         "type": "file",
         "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg"
       },
@@ -924,7 +924,7 @@
     "sf-pro": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-1eV11pioXbyUc4RNHVStpTgWlGo+a0RfZf3G78xt6PU=",
+        "narHash": "sha256-S/5muUEhuiLvptSy4Q47zdX5n0Pk8VRUYotoRFbTKk0=",
         "type": "file",
         "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg"
       },
@@ -1171,11 +1171,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797367206,
-        "narHash": "sha256-HOOMXd1gPWwPzq0ixZJAwLzVjSe6BYaaNI0uvMHbRlA=",
+        "lastModified": 1797415786,
+        "narHash": "sha256-gBvTYXEP+laUw+gBpZ90+zZlSfP2AvwxEPZqeoTnyHE=",
         "ref": "refs/heads/main",
-        "rev": "782a6ad3dd7f60ede1c487eec8b25c6aea163da7",
-        "revCount": 2077,
+        "rev": "825d0769fd3aab3e9522b43e66770df1bffa10ae",
+        "revCount": 2097,
         "type": "git",
         "url": "https://src.krea.to/kreato/yazi"
       },
@@ -1191,11 +1191,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797000579,
-        "narHash": "sha256-NVboHgvfov7sV13lb7hx+HcVeNQxVMXtvqvMjEuYP98=",
+        "lastModified": 1797362587,
+        "narHash": "sha256-yiL9mx0g2MwkBMQaqIE3knAX2GbaiDKWAjRZXuaWW04=",
         "owner": "xeome",
         "repo": "zmem",
-        "rev": "cb6a3e4d591363c4f1899129f8adf3364decb089",
+        "rev": "71fde3718f6b9acde24dce2cd300cf04b9f5153e",
         "type": "github"
       },
       "original": {
