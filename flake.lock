@@ -1171,11 +1171,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797415786,
-        "narHash": "sha256-gBvTYXEP+laUw+gBpZ90+zZlSfP2AvwxEPZqeoTnyHE=",
+        "lastModified": 1797429191,
+        "narHash": "sha256-iecSiCGGHhLkFLKfse/L22ihusr5BjzQULdtwBBXsBE=",
         "ref": "refs/heads/main",
-        "rev": "825d0769fd3aab3e9522b43e66770df1bffa10ae",
-        "revCount": 2097,
+        "rev": "02141bd5f4c5d21df94369021f560ac7af481e2c",
+        "revCount": 2102,
         "type": "git",
         "url": "https://src.krea.to/kreato/yazi"
       },

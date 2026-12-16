@@ -461,15 +461,10 @@ in
         preferences = {
           autocomplete_max_visible = 10;
           compaction_enabled = true;
-          mermaid = true;
-          steering_mode = "all";
+          cost_display = "cost_plan";
           follow_up_mode = "all";
-          transport = "auto";
-          request_retries = 2;
-          tree_filter_mode = "user-only";
           history_mode = "tree";
-          profile_name = osConfig.users.users.${config.home.username}.fullName or config.home.username;
-          onboarding_shown = true;
+          mermaid = true;
           notifications = {
             awayOnly = true;
             quietHours = {
@@ -496,17 +491,18 @@ in
               spec_review = true;
             };
           };
+          onboarding_shown = true;
+          profile_name = osConfig.users.users.${config.home.username}.fullName or config.home.username;
+          request_retries = 2;
+          steering_mode = "all";
+          transport = "auto";
+          tree_filter_mode = "user-only";
         };
         notifications.tokenFiles.gotify = config.sops.secrets."yazi-gotify".path;
         python = {
           executable = "${lib.getExe pkgs.python313}";
           uv = "${lib.getExe pkgs.uv}";
           verify = false;
-        };
-        tools = {
-          mode = "";
-          allow = [ ];
-          deny = [ ];
         };
         agents = {
           idleTimeout = "15m";
