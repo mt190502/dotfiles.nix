@@ -132,7 +132,6 @@
         neovide.enable = true;
         neovim.enable = true;
         nixvim.enable = true;
-        opencode.enable = true;
         qt.enable = false;
         sway.enable = false;
         swaylock.enable = false;
