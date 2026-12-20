@@ -24,6 +24,5 @@ in
         "--advertise-tags=${tags}"
       ];
     };
-    resolved.settings.Resolve.DNS = lib.mkBefore [ "100.100.100.100" ];
   };
 }
