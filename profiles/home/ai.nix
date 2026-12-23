@@ -143,225 +143,221 @@ in
               '';
             }
           );
-      settings = {
-        configDir = "${config.home.homeDirectory}/.config/yazi-agent";
-        databasePath = "${config.xdg.stateHome}/yazi-agent/agent.db";
-        rememberLastSelection = true;
-        socketPath = "${config.xdg.stateHome}/yazi-agent/daemon-v2.sock";
-        speed = true;
-        startOnFirstPrompt = true;
-        stateDir = "${config.xdg.stateHome}/yazi-agent";
-        theme = lib.mkIf (config.lib ? stylix) "stylix";
-        provider = {
-          id = "nanogpt";
-          model = lib.mkDefault "z-ai/glm-5.3-flash";
-          effort = lib.mkDefault "high";
+      packageName = "yazi-agent";
+      configDir = "${config.xdg.configHome}/yazi-agent";
+      agent = {
+        context = commonContext;
+        acp.agents.claude.enable = true;
+        mcp.servers = {
+          context7 = {
+            transport = "http";
+            endpoint = "https://mcp.context7.com/mcp";
+          };
+          exa = {
+            transport = "http";
+            endpoint = "https://mcp.exa.ai/mcp";
+            tokenFile = config.sops.secrets."exa".path;
+          };
+          gh_grep = {
+            transport = "http";
+            endpoint = "https://mcp.grep.app";
+          };
+          roberto = {
+            transport = "http";
+            endpoint = "http://silverbullet-mcp.silverbullet.svc.cluster.local:8765/mcp";
+          };
+          roberto-ext = {
+            transport = "http";
+            endpoint = "https://md.mtaha.dev/mcp";
+            tokenFile = config.sops.secrets."roberto".path;
+          };
         };
-        preferences = {
-          autocomplete_max_visible = 10;
-          compaction_enabled = true;
-          cost_display = "cost_plan";
-          follow_up_mode = "all";
-          history_mode = "tree";
-          mermaid = true;
-          notifications = {
-            awayOnly = true;
-            quietHours = {
+      };
+      pinned = {
+        autocomplete_max_visible = 10;
+        compaction_enabled = true;
+        cost_display = "cost_plan";
+        follow_up_mode = "all";
+        history_mode = "tree";
+        mermaid = true;
+        notifications = {
+          awayOnly = true;
+          quietHours = {
+            enabled = true;
+            start = "23:00";
+            end = "08:00";
+          };
+          outputs = {
+            browser = true;
+            gotify = {
               enabled = true;
-              start = "23:00";
-              end = "08:00";
+              server = "https://ntfy.mtaha.dev";
+              titlesOnly = false;
             };
-            outputs = {
-              browser = true;
-              terminal = false;
-              gotify = {
-                enabled = true;
-                server = "https://ntfy.mtaha.dev";
-                titlesOnly = false;
+            terminal = false;
+          };
+          matrix = lib.mapAttrs (_: on: { gotify = on; }) {
+            agent_blocked = true;
+            agent_done = true;
+            agent_input = true;
+            sandbox = true;
+            spec_review = true;
+            turn_failed = true;
+            turn_finished = false;
+            usage_limits = true;
+          };
+        };
+        onboarding_shown = true;
+        profile_name = osConfig.users.users.${config.home.username}.fullName or config.home.username;
+        request_retries = 2;
+        steering_mode = "all";
+        transport = "auto";
+        tree_filter_mode = "user-only";
+      };
+      secrets.notifications.gotify = config.sops.secrets."yazi-gotify".path;
+      settings = {
+        agents = {
+          idle_timeout = "15m";
+          max_depth = 1;
+        };
+        default_effort = lib.mkDefault "high";
+        extra_dns = [
+          "100.100.100.100"
+          "1.1.1.1"
+          "9.9.9.9"
+        ];
+        model = lib.mkDefault "z-ai/glm-5.3-flash";
+        provider = "commandcode";
+        python = "${lib.getExe pkgs.python313}";
+        python_verify = false;
+        remember_last_selection = true;
+        sandbox_bindings =
+          lib.optionals (config.sops.secrets ? roberto) [
+            {
+              type = "filesystem";
+              source = config.sops.secrets.roberto.path;
+              dest = config.sops.secrets.roberto.path;
+              access = "ro";
+            }
+          ]
+          ++ lib.optional (pkgs.stdenv.hostPlatform.isLinux && config.programs.work-mcp.enable) {
+            type = "hostport";
+            source = "127.0.0.1:${toString config.programs.work-mcp.port}";
+            dest = "127.0.0.1:${toString config.programs.work-mcp.port}";
+          };
+        sandbox_image = "ghcr.io/kreatoo/yazi-docker:latest";
+        speed = true;
+        start_on_first_prompt = true;
+        state_dir = "${config.xdg.stateHome}/yazi-agent";
+        uv = "${lib.getExe pkgs.uv}";
+      };
+      ui = {
+        theme = lib.mkIf (config.lib ? stylix) "stylix";
+        themes = lib.mkIf (config.lib ? stylix) (
+          with config.lib.stylix.colors.withHashtag;
+          {
+            stylix = {
+              name = "Stylix";
+              palette = {
+                background = base00;
+                surface = base01;
+                overlay = base02;
+                foreground = base05;
+                muted = base04;
+                dim = base03;
+                border = base03;
+                accent = base0D;
+                success = base0B;
+                warning = base0A;
+                error = base08;
+                info = base0C;
+              };
+              colors = {
+                userMessageBg = base01;
+                toolPendingBg = colors.blend 0.4 base01 base02;
+                toolSuccessBg = colors.blend 0.4 base01 base02;
+                toolErrorBg = colors.blend 0.4 base01 base02;
+                toolPanelBg = colors.blend 0.4 base01 base02;
               };
             };
-            matrix = lib.mapAttrs (_: on: { gotify = on; }) {
-              sandbox = true;
-              agent_blocked = true;
-              agent_input = true;
-              agent_done = true;
-              turn_finished = false;
-              turn_failed = true;
-              spec_review = true;
-            };
-          };
-          onboarding_shown = true;
-          profile_name = osConfig.users.users.${config.home.username}.fullName or config.home.username;
-          request_retries = 2;
-          steering_mode = "all";
-          transport = "auto";
-          tree_filter_mode = "user-only";
-        };
-        notifications.tokenFiles.gotify = config.sops.secrets."yazi-gotify".path;
-        python = {
-          executable = "${lib.getExe pkgs.python313}";
-          uv = "${lib.getExe pkgs.uv}";
-          verify = false;
-        };
-        agents = {
-          idleTimeout = "15m";
-          maxDepth = 1;
-        };
-        sandbox = {
-          socket = "";
-          image = "ghcr.io/kreatoo/yazi-docker:latest";
-          extraDNS = [
-            "100.100.100.100"
-            "1.1.1.1"
-            "9.9.9.9"
+          }
+        );
+        keybindings = {
+          "app.agents.delete" = [ "alt+shift+delete" ];
+          "app.agents.new" = [ "alt+shift+n" ];
+          "app.clear" = [
+            "ctrl+c"
+            "alt+shift+q"
           ];
-          bindings =
-            lib.optionals (config.sops.secrets ? roberto) [
-              {
-                type = "filesystem";
-                source = config.sops.secrets.roberto.path;
-                dest = config.sops.secrets.roberto.path;
-                access = "ro";
-              }
-            ]
-            ++ lib.optional (pkgs.stdenv.hostPlatform.isLinux && config.programs.work-mcp.enable) {
-              type = "hostport";
-              source = "127.0.0.1:${toString config.programs.work-mcp.port}";
-              dest = "127.0.0.1:${toString config.programs.work-mcp.port}";
-            };
+          "app.editor.external" = [ "alt+shift+g" ];
+          "app.exit" = [ "alt+shift+x" ];
+          "app.message.moveEarlier" = [ "alt+shift+pageUp" ];
+          "app.message.moveLater" = [ "alt+shift+pageDown" ];
+          "app.model.select" = [ "alt+shift+l" ];
+          "app.prompt.stash" = [ "alt+shift+s" ];
+          "app.tools.expand" = [ "alt+shift+o" ];
+          "app.tree.filter.all" = [ "alt+shift+." ];
+          "app.tree.filter.cycleBackward" = [
+            "shift+ctrl+o"
+            "alt+shift+\\"
+          ];
+          "app.tree.filter.cycleForward" = [ "alt+shift+/" ];
+          "app.tree.filter.default" = [ "alt+shift+7" ];
+          "app.tree.filter.labeledOnly" = [ "alt+shift+," ];
+          "app.tree.filter.noTools" = [ "alt+shift+8" ];
+          "app.tree.filter.userOnly" = [ "alt+shift+9" ];
+          "tui.editor.cursorLeft" = [
+            "left"
+            "alt+shift+b"
+          ];
+          "tui.editor.cursorLineEnd" = [
+            "end"
+            "alt+shift+e"
+          ];
+          "tui.editor.cursorLineStart" = [
+            "home"
+            "alt+shift+a"
+          ];
+          "tui.editor.cursorRight" = [
+            "right"
+            "alt+shift+f"
+          ];
+          "tui.editor.cursorWordLeft" = [
+            "alt+left"
+            "alt+b"
+            "alt+shift+left"
+          ];
+          "tui.editor.cursorWordRight" = [
+            "alt+right"
+            "alt+f"
+            "alt+shift+right"
+          ];
+          "tui.editor.deleteCharForward" = [
+            "delete"
+            "alt+shift+d"
+          ];
+          "tui.editor.deleteToLineEnd" = [ "alt+shift+k" ];
+          "tui.editor.deleteToLineStart" = [ "alt+shift+u" ];
+          "tui.editor.deleteWordBackward" = [
+            "alt+backspace"
+            "alt+shift+w"
+          ];
+          "tui.editor.undo" = [ "alt+shift+-" ];
+          "tui.editor.yank" = [ "alt+shift+y" ];
+          "tui.input.newLine" = [
+            "shift+enter"
+            "alt+shift+enter"
+          ];
+          "tui.input.tab" = [ ];
+          "tui.select.cancel" = [
+            "escape"
+            "alt+shift+0"
+          ];
+          "tui.viewport.follow" = [
+            "alt+shift+down"
+            "ctrl+shift+down"
+          ];
         };
-        packages = [ ];
-        plugins = { };
-      };
-      themes = lib.mkIf (config.lib ? stylix) (
-        with config.lib.stylix.colors.withHashtag;
-        {
-          stylix = {
-            name = "Stylix";
-            palette = {
-              background = base00;
-              surface = base01;
-              overlay = base02;
-              foreground = base05;
-              muted = base04;
-              dim = base03;
-              border = base03;
-              accent = base0D;
-              success = base0B;
-              warning = base0A;
-              error = base08;
-              info = base0C;
-            };
-            colors = {
-              userMessageBg = base01;
-              toolPendingBg = colors.blend 0.4 base01 base02;
-              toolSuccessBg = colors.blend 0.4 base01 base02;
-              toolErrorBg = colors.blend 0.4 base01 base02;
-              toolPanelBg = colors.blend 0.4 base01 base02;
-            };
-          };
-        }
-      );
-      providers = { };
-      mcps = {
-        context7 = {
-          transport = "http";
-          endpoint = "https://mcp.context7.com/mcp";
-        };
-        gh_grep = {
-          transport = "http";
-          endpoint = "https://mcp.grep.app";
-        };
-        exa = {
-          transport = "http";
-          endpoint = "https://mcp.exa.ai/mcp";
-          tokenFile = config.sops.secrets."exa".path;
-        };
-        roberto = {
-          transport = "http";
-          endpoint = "http://silverbullet-mcp.silverbullet.svc.cluster.local:8765/mcp";
-        };
-        roberto-ext = {
-          transport = "http";
-          endpoint = "https://md.mtaha.dev/mcp";
-          tokenFile = config.sops.secrets."roberto".path;
-        };
-      };
-      keybindings = {
-        "app.agents.delete" = [ "alt+shift+delete" ];
-        "app.agents.new" = [ "alt+shift+n" ];
-        "app.clear" = [
-          "ctrl+c"
-          "alt+shift+q"
-        ];
-        "app.editor.external" = [ "alt+shift+g" ];
-        "app.exit" = [ "alt+shift+x" ];
-        "app.message.moveEarlier" = [ "alt+shift+pageUp" ];
-        "app.message.moveLater" = [ "alt+shift+pageDown" ];
-        "app.model.select" = [ "alt+shift+l" ];
-        "app.prompt.stash" = [ "alt+shift+s" ];
-        "app.tools.expand" = [ "alt+shift+o" ];
-        "app.tree.filter.all" = [ "alt+shift+." ];
-        "app.tree.filter.cycleBackward" = [
-          "shift+ctrl+o"
-          "alt+shift+\\"
-        ];
-        "app.tree.filter.cycleForward" = [ "alt+shift+/" ];
-        "app.tree.filter.default" = [ "alt+shift+7" ];
-        "app.tree.filter.labeledOnly" = [ "alt+shift+," ];
-        "app.tree.filter.noTools" = [ "alt+shift+8" ];
-        "app.tree.filter.userOnly" = [ "alt+shift+9" ];
-        "tui.editor.cursorLeft" = [
-          "left"
-          "alt+shift+b"
-        ];
-        "tui.editor.cursorLineEnd" = [
-          "end"
-          "alt+shift+e"
-        ];
-        "tui.editor.cursorLineStart" = [
-          "home"
-          "alt+shift+a"
-        ];
-        "tui.editor.cursorRight" = [
-          "right"
-          "alt+shift+f"
-        ];
-        "tui.editor.cursorWordLeft" = [
-          "alt+left"
-          "alt+b"
-          "alt+shift+left"
-        ];
-        "tui.editor.cursorWordRight" = [
-          "alt+right"
-          "alt+f"
-          "alt+shift+right"
-        ];
-        "tui.editor.deleteCharForward" = [
-          "delete"
-          "alt+shift+d"
-        ];
-        "tui.editor.deleteToLineEnd" = [ "alt+shift+k" ];
-        "tui.editor.deleteToLineStart" = [ "alt+shift+u" ];
-        "tui.editor.deleteWordBackward" = [
-          "alt+backspace"
-          "alt+shift+w"
-        ];
-        "tui.editor.undo" = [ "alt+shift+-" ];
-        "tui.editor.yank" = [ "alt+shift+y" ];
-        "tui.input.newLine" = [
-          "shift+enter"
-          "alt+shift+enter"
-        ];
-        "tui.input.tab" = [ ];
-        "tui.select.cancel" = [
-          "escape"
-          "alt+shift+0"
-        ];
-        "tui.viewport.follow" = [
-          "alt+shift+down"
-          "ctrl+shift+down"
-        ];
       };
     };
   };
@@ -369,8 +365,5 @@ in
     packages = [
       inputs.yazi-agent.packages.${pkgs.stdenv.hostPlatform.system}.tokscale
     ];
-    file = {
-      "${config.programs.yazi-agent.settings.configDir}/AGENTS.md".text = commonContext;
-    };
   };
 }

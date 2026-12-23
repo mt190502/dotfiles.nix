@@ -20,7 +20,7 @@
       workRoot = "${config.home.homeDirectory}/Projects/work";
       excludeCustomers = [ ".shell" ];
     };
-    yazi-agent.mcps.work-mcp = {
+    yazi-agent.agent.mcp.servers.work-mcp = {
       transport = "http";
       endpoint = config.programs.work-mcp.url;
     };
