@@ -14,7 +14,7 @@ lib.genAttrs names (
         owner = "raycast";
         repo = "extensions";
         rev = "5a64524918e1af26a582bb33d608cf535dd84329";
-        sha256 = "sha256-AMyrSl3wmLMkuOtEEL9V312JR+auGePI72WNhSxuw20=";
+        sha256 = "sha256-6gGGGlNaSwc2OIWVaXlXDECflAPpZdHHYsm3f4Wrvyo=";
         sparseCheckout = map (n: "/extensions/${n}") names;
       }
       + "/extensions/${name}";
