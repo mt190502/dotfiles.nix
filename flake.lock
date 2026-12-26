@@ -840,11 +840,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798141607,
-        "narHash": "sha256-+iYIytyKcriYO5+NlCPa9pNllYLcE+hQg0rSODPBGrI=",
+        "lastModified": 1798188568,
+        "narHash": "sha256-zR9G53h4TAvsmN52sMBS+rL/vtlmomckxqg9Fj0D1aY=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "d4c16057e15ae2f8bb7111d065bdbb6cd50dfae3",
+        "rev": "cd348bd66904e06aa4b086710f02488146d47b65",
         "type": "github"
       },
       "original": {
@@ -1174,11 +1174,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798156560,
-        "narHash": "sha256-2TKhZM2SjjSX9eAYSAogJrhb5Y8Oyg5UiyZGIcaT2jo=",
+        "lastModified": 1798240542,
+        "narHash": "sha256-AYOmWb1jUk3dPa2L/vPbTjmKFAHsjh9ryWJmIRppeps=",
         "ref": "refs/heads/main",
-        "rev": "4f64b60c5342448ec5b86afcca763c3d3ed576ea",
-        "revCount": 2187,
+        "rev": "35768ffc9e412fbbf9aa6d1cf9809480b71d3155",
+        "revCount": 2200,
         "type": "git",
         "url": "https://src.krea.to/kreato/yazi"
       },
