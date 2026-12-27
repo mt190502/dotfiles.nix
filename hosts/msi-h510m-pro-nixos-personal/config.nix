@@ -5,6 +5,7 @@
   users = [
     "taha"
     "rose"
+    "eyay"
   ];
   modules = [
     "clevis"
