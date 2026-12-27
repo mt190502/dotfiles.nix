@@ -380,6 +380,11 @@ in
           ''
             XDG_CURRENT_DESKTOP=KDE startplasma-wayland &>${home}/.cache/plasma.log
           ''
+        else if (config.preferences.desktopenv == "slop") then
+          ''
+            # oo7 already provides org.freedesktop.secrets for every user session.
+            slop-session --no-secret-service &>${home}/.cache/slop.log
+          ''
         else
           ''
             echo "No WM set in preferences, skipping session start" >&2

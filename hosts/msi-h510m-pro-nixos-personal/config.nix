@@ -5,6 +5,7 @@
   users = [
     "taha"
     "rose"
+    "slopuser"
     "eyay"
   ];
   modules = [
@@ -23,6 +24,7 @@
     "podman"
     "plasma"
     "printer"
+    "slop"
     "solaar"
     "steam"
     "tlp"

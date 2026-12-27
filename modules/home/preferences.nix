@@ -15,10 +15,11 @@
       type = lib.types.enum [
         "sway"
         "plasma"
+        "slop"
         "none"
       ];
       default = "sway";
-      description = "Preferred window manager: sway or plasma";
+      description = "Preferred window manager: sway, plasma or slop";
     };
     lock-app = lib.mkOption {
       type = lib.types.enum [
