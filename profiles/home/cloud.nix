@@ -53,7 +53,6 @@ rec {
       kubectl-explore
       kubectl-klock
       kubectl-neat
-      kubernetes-helm
       kubetail
       kustomize
       kustomize-sops
@@ -65,6 +64,7 @@ rec {
       terragrunt
     ])
     ++ (with inputs.self.packages.${pkgs.stdenv.hostPlatform.system}; [
+      helm
       minikube
     ]);
 
