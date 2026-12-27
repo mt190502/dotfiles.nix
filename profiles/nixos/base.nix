@@ -122,7 +122,7 @@
       interval = "weekly";
     };
     scx-loader = {
-      enable = lib.mkDefault true;
+      enable = lib.mkDefault false;
       config.default_sched = lib.mkDefault "scx_bpfland";
     };
   };
