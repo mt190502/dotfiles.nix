@@ -209,8 +209,15 @@ in
         };
         onboarding_shown = true;
         profile_name = osConfig.users.users.${config.home.username}.fullName or config.home.username;
+        queue_behavior = "queue";
         request_retries = 2;
         steering_mode = "all";
+        storage_cleanup = {
+          on = true;
+          subagents_days = 7;
+          sandboxes_days = 7;
+          chats_days = 0;
+        };
         transport = "auto";
         tree_filter_mode = "user-only";
       };
