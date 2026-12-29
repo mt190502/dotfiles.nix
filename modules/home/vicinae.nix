@@ -16,14 +16,6 @@ let
   systemctl = resolveTag "systemctl";
   systemdRun = lib.getExe' pkgs.systemd "systemd-run";
   lockHandler = resolveTag "systemd-lock-handler";
-  indexerExcludedPaths = map (p: "${config.home.homeDirectory}/${p}") [
-    ".local/state/yazi-agent"
-    ".local/share/Anki2"
-    ".local/share/bottles"
-    ".local/share/Steam"
-    ".local/share/containers"
-    ".local/share/docker"
-  ];
   settings = ''
     {
        "close_on_focus_loss": false,
@@ -143,11 +135,6 @@ let
                 "monitoring": true
              }
           },
-          "files": {
-             "preferences": {
-                "excludedIndexingPaths": ${builtins.toJSON indexerExcludedPaths}
-             }
-          },
           "core": {
              "entrypoints": {
                 "documentation": {
@@ -178,6 +165,22 @@ let
           }
        }
     }
+  '';
+
+  writeSettings = pkgs.writeShellScript "vicinae-write-settings" ''
+    set -euo pipefail
+    shopt -s nullglob
+    hidden=()
+    for path in "$HOME"/.*; do
+      case "''${path##*/}" in . | ..) continue ;; esac
+      hidden+=("$path")
+    done
+    target="${config.xdg.configHome}/vicinae/settings.json"
+    ${lib.getExe' pkgs.coreutils "mkdir"} -p "${config.xdg.configHome}/vicinae"
+    ${resolveTag "jq"} --args \
+      '.providers.files.preferences.excludedIndexingPaths = $ARGS.positional' \
+      "''${hidden[@]}" <${pkgs.writeText "vicinae-settings.json" settings} >"$target.tmp"
+    ${lib.getExe' pkgs.coreutils "mv"} "$target.tmp" "$target"
   '';
 
   getVicinaeExtensions =
@@ -262,6 +265,7 @@ in
     systemd.user = lib.mkIf (osConfig != null && (lib.hasSuffix "-linux" system)) {
       packages = with pkgs; [ systemd-lock-handler ];
       services = {
+        vicinae.Service.ExecStartPre = "${writeSettings}";
         systemd-lock-handler = {
           Unit = {
             Description = "Logind lock event to systemd target translation";
@@ -293,11 +297,7 @@ in
       };
     };
     home.activation.vicinaeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-      target="${config.xdg.configHome}/vicinae/settings.json"
-      [ ! -e "$target" ] && mkdir -p "$(dirname "$target")"
-      cat >"$target" <<'EOF'
-      ${settings}
-      EOF
+      run ${writeSettings}
     '';
   };
 }
