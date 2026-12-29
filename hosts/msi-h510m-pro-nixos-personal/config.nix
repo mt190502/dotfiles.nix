@@ -14,6 +14,7 @@
     "fontconfig"
     "gpu-screen-recorder"
     "initrd-tools"
+    "lact"
     "lanzaboote"
     "lexipop"
     "libvirt"
