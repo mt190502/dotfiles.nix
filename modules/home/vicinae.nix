@@ -58,6 +58,13 @@ let
          }
        },
        "providers": {
+          ${lib.optionalString (lib.hasSuffix "-linux" system) ''
+            "applications": {
+               "preferences": {
+                  "launchPrefix": "${systemdRun} --user --scope --collect --quiet --"
+               }
+            },
+          ''}
           "@CT-7567/raycast-extension-simple-dictionary-0": {
             "entrypoints": {
               "search": {

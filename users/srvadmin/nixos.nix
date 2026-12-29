@@ -26,7 +26,6 @@
     ];
   };
   home-manager = {
-    useGlobalPkgs = false;
     extraSpecialArgs = {
       inherit
         flakeName
@@ -37,7 +36,6 @@
         ;
     };
     users.srvadmin = {
-      nixpkgs.config.allowUnfree = true;
       imports = [
         ./default.nix
       ]

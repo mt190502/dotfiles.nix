@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 {
   boot = {
@@ -29,6 +29,18 @@
         "kvm-intel"
         "nct6687"
       ];
+      systemd.network = {
+        networks."10-eth" = {
+          networkConfig = {
+            DHCP = lib.mkForce "no";
+            IPv6AcceptRA = false;
+            LinkLocalAddressing = "no";
+          };
+          address = [ "192.168.1.50/24" ];
+          gateway = [ "192.168.1.1" ];
+        };
+        wait-online.timeout = 15;
+      };
       services.udev.rules = ''
         SUBSYSTEM=="pci", KERNEL=="0000:00:14.0", RUN+="/bin/sh -c 'echo disabled > /sys/bus/pci/devices/0000:00:14.0/power/wakeup'"
       '';

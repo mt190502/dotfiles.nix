@@ -94,24 +94,21 @@
     };
   };
   nix = {
+    daemonCPUSchedPolicy = "batch";
+    daemonIOSchedPriority = 7;
     gc = {
       automatic = true;
       dates = "weekly";
       options = "--delete-older-than 14d";
     };
-    optimise.automatic = true;
     settings = {
       auto-optimise-store = true;
       min-free = 5 * 1000 * 1000 * 1000; # ~ 5GiB
       max-free = 10 * 1000 * 1000 * 1000; # ~ 10GiB
       substituters = [
-        "https://cache.nixos.org"
-        "https://nixos-raspberrypi.cachix.org"
         "https://nix-community.cachix.org"
       ];
       trusted-public-keys = [
-        "cache.nixos.org-1:6CHFhJg8g5Q5T2NI3jNgQ8DxbIXGs6Zht7G7DH2Q3tn="
-        "nixos-raspberrypi.cachix.org-1:4iMO9LXa8BqhU+Rpg6LQKiGa2lsNh/j2oiYLNOQ5sPI="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
     };
@@ -120,6 +117,10 @@
     fstrim = {
       enable = true;
       interval = "weekly";
+    };
+    journald.settings.Journal = {
+      SystemMaxUse = "1G";
+      MaxRetentionSec = "1month";
     };
     scx-loader = {
       enable = lib.mkDefault false;

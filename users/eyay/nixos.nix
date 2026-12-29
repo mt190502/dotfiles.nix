@@ -30,7 +30,6 @@
     ];
   };
   home-manager = {
-    useGlobalPkgs = false;
     extraSpecialArgs = {
       inherit
         flakeName

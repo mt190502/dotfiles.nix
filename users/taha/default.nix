@@ -45,7 +45,12 @@ in
       ripgrep-all
       rsync
       scrcpy
-      tesseract
+      (tesseract.override {
+        enableLanguages = [
+          "eng"
+          "tur"
+        ];
+      })
       translate-shell
       trash-cli
       tree

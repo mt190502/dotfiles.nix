@@ -20,7 +20,6 @@
       SOUND_POWER_SAVE_ON_BAT = "1";
       START_CHARGE_THRESH_BAT0 = 75;
       STOP_CHARGE_THRESH_BAT0 = 85;
-      USB_AUTOSUSPEND_ON_BAT = "auto";
       WOL_DISABLE = lib.mkForce "Y";
     };
   };

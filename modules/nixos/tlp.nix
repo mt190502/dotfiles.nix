@@ -3,7 +3,7 @@
     enable = true;
     settings = {
       CPU_BOOST_ON_AC = 1;
-      CPU_BOOST_ON_BAT = 1;
+      CPU_BOOST_ON_BAT = 0;
       CPU_DRIVER_OPMODE_ON_AC = "active";
       CPU_DRIVER_OPMODE_ON_BAT = "active";
       CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";

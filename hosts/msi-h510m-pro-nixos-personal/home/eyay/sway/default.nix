@@ -1,16 +1,11 @@
-# _ keeps statix/deadnix happy: the module takes its argument but uses none.
-_:
-
 {
   wayland.windowManager.sway.config = {
-    # Same monitors as this host's taha configuration: HDMI-A-1 left at
-    # 1920x1080 (offset for the 1440p panel's height), DP-3 right at 2560x1440.
     output = {
-      "HDMI-A-1" = {
+      "HP Inc. HP V22v CN412219TY" = {
         mode = "1920x1080";
         position = "0,360";
       };
-      "DP-3" = {
+      "Micro-Star Int'l Co., Ltd. PM271QPHW E14 PF5H086600465" = {
         mode = "2560x1440";
         position = "1920,0";
       };

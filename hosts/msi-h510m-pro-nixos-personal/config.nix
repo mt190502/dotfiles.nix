@@ -12,6 +12,7 @@
     "clevis"
     "evolution"
     "fontconfig"
+    "gamemode"
     "gpu-screen-recorder"
     "initrd-tools"
     "lact"
@@ -28,7 +29,6 @@
     "slop"
     "solaar"
     "steam"
-    "tlp"
     "waydroid"
   ];
   profiles = [ "extra" ];

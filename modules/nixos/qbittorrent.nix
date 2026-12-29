@@ -32,13 +32,15 @@ rec {
       };
     };
   };
-  networking.firewall.allowedTCPPorts = [
-    services.qbittorrent.serverConfig.Preferences.WebUI.Port
-    services.qbittorrent.serverConfig.BitTorrent.Session.Port
-  ];
-  networking.firewall.allowedUDPPorts = [
-    services.qbittorrent.serverConfig.BitTorrent.Session.Port
-  ];
+  networking.firewall = {
+    allowedTCPPorts = [
+      services.qbittorrent.serverConfig.Preferences.WebUI.Port
+      services.qbittorrent.serverConfig.BitTorrent.Session.Port
+    ];
+    allowedUDPPorts = [
+      services.qbittorrent.serverConfig.BitTorrent.Session.Port
+    ];
+  };
   systemd.tmpfiles.rules = [
     "d ${services.qbittorrent.serverConfig.BitTorrent.Session.DefaultSavePath} 0755 qbittorrent qbittorrent -"
     "d ${services.qbittorrent.serverConfig.BitTorrent.Session.DefaultSavePath}/.incomplete 0755 qbittorrent qbittorrent -"

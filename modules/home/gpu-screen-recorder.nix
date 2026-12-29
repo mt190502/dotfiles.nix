@@ -149,7 +149,7 @@
       "replay.save_video_in_game_folder" = false;
       "replay.start_stop_hotkey" = "17 17";
       "replay.time" = 600;
-      "replay.turn_on_replay_automatically_mode" = "turn_on_at_system_startup";
+      "replay.turn_on_replay_automatically_mode" = "turn_on_at_game_launch";
       "screenshot.change_image_resolution" = false;
       "screenshot.custom_script" = "";
       "screenshot.image_format" = "jpg";

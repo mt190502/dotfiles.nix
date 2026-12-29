@@ -32,10 +32,12 @@
       "kvm"
       "libvirtd"
       "qemu"
+    ]
+    ++ lib.optionals config.programs.gamemode.enable [
+      "gamemode"
     ];
   };
   home-manager = {
-    useGlobalPkgs = false;
     extraSpecialArgs = {
       inherit
         flakeName
@@ -46,7 +48,6 @@
         ;
     };
     users.taha = {
-      nixpkgs.config.allowUnfree = true;
       imports = [
         ./home.nix
       ]

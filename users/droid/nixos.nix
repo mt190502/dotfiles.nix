@@ -30,7 +30,6 @@
     ];
   };
   home-manager = {
-    useGlobalPkgs = false;
     extraSpecialArgs = {
       inherit
         flakeName
@@ -41,7 +40,6 @@
         ;
     };
     users.droid = {
-      nixpkgs.config.allowUnfree = true;
       imports = [
         ./default.nix
       ]

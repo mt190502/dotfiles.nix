@@ -22,6 +22,7 @@ rec {
     logitech.wireless.enable = true;
   };
   powerManagement = {
-    cpuFreqGovernor = "performance";
+    cpuFreqGovernor = "powersave";
   };
+  programs.gamemode.settings.gpu.gpu_device = 2;
 }

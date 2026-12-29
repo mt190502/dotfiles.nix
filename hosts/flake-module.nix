@@ -76,6 +76,7 @@ let
         inputs.home-manager.nixosModules.home-manager
         {
           home-manager = {
+            useGlobalPkgs = true;
             sharedModules = homeModules;
             extraSpecialArgs = {
               hostPlatform = cfg.platform;

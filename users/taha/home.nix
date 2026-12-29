@@ -83,7 +83,6 @@ in
     ])
     ++ (with pkgs-unstable; [
       equibop
-      prismlauncher
       slack
     ]);
 

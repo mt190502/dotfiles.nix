@@ -31,6 +31,12 @@
       ];
     };
   };
-  services.scx-loader.config.default_sched = "scx_lavd";
+  home-manager.startAsUserService = true;
+  networking.modemmanager.enable = false;
+  services = {
+    orca.enable = false;
+    scx-loader.config.default_sched = "scx_lavd";
+  };
+  systemd.oomd.enableUserSlices = true;
   xdg.autostart.enable = true;
 }

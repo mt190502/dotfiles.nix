@@ -31,7 +31,6 @@
     ];
   };
   home-manager = {
-    useGlobalPkgs = false;
     extraSpecialArgs = {
       inherit
         flakeName
@@ -42,7 +41,6 @@
         ;
     };
     users.rose = {
-      nixpkgs.config.allowUnfree = true;
       imports = [
         ./default.nix
       ]
