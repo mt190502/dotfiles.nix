@@ -2,6 +2,7 @@
 #  Development Tools Bundle                                                              #
 ## ------------------------------------------------------------------------------------ ##
 {
+  config,
   lib,
   pkgs,
   ...
@@ -21,6 +22,7 @@
         binwalk
         dig
         delta
+        devenv
         gnumake
         gping
         hyperfine
@@ -53,4 +55,15 @@
       GOPATH = "$HOME/.go";
     };
   };
+
+  ########################################
+  #
+  ## devenv
+  #
+  ########################################
+  # devenv's own auto-activation: entering a project trusted once with
+  # `devenv allow` starts its shell, leaving the directory exits it.
+  programs.fish.interactiveShellInit = lib.mkIf config.programs.fish.enable ''
+    ${lib.getExe pkgs.devenv} hook fish | source
+  '';
 }

@@ -30,7 +30,6 @@ in
       dolphin
       jetbrains-toolbox
       okular
-      setup-devenv
     ])
     ++ (with pkgs; [
       #~ fonts ~#

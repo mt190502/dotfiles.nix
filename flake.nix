@@ -125,10 +125,7 @@
           pre-commit.settings.hooks = {
             nixfmt.enable = true;
             nil.enable = true;
-            deadnix = {
-              enable = true;
-              excludes = [ "^packages/setup-devenv/templates/.*" ];
-            };
+            deadnix.enable = true;
             statix.enable = true;
             check-sops = {
               enable = true;
