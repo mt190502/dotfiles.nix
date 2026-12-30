@@ -12,6 +12,7 @@
       font_size = config.fontcfg.sizes.applications + 7;
       fps = true;
       gpu_core_clock = true;
+      gpu_fan = true;
       gpu_mem_clock = true;
       gpu_name = true;
       gpu_power = true;
