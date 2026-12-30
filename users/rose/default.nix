@@ -30,12 +30,6 @@
         lsd
         rclone
         scrcpy
-        (tesseract.override {
-          enableLanguages = [
-            "eng"
-            "tur"
-          ];
-        })
         tree
         unrar
         unzip

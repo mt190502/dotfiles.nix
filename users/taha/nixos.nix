@@ -15,6 +15,7 @@
     _1password-gui.polkitPolicyOwners = [ "taha" ];
     fish.enable = true;
   };
+  home-manager.startAsUserService = true;
   users.users.taha = {
     shell = pkgs.fish;
     uid = 1000;

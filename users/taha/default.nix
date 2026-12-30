@@ -25,6 +25,7 @@ in
     ########################################
     packages = [
       inputs.dnsglobe.packages.${arch}.dnsglobe
+      inputs.self.packages.${arch}.tesseract
     ]
     ++ (with pkgs; [
       #~ packages ~#
@@ -45,12 +46,6 @@ in
       ripgrep-all
       rsync
       scrcpy
-      (tesseract.override {
-        enableLanguages = [
-          "eng"
-          "tur"
-        ];
-      })
       translate-shell
       trash-cli
       tree

@@ -31,7 +31,6 @@
       ];
     };
   };
-  home-manager.startAsUserService = true;
   networking.modemmanager.enable = false;
   services = {
     orca.enable = false;

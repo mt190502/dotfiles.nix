@@ -4,7 +4,7 @@ let
   systemModprobedDb = pkgs.modprobed-db.overrideAttrs (old: {
     postPatch = (old.postPatch or "") + ''
       substituteInPlace ./common/modprobed-db.in \
-        --replace 'XDG_CONFIG_HOME="''${XDG_CONFIG_HOME:-''$HOMEDIR/.config}"' 'XDG_CONFIG_HOME="/etc/modprobed-db"' \
+        --replace 'XDG_CONFIG_HOME="''${XDG_CONFIG_HOME:-''$HOMEDIR/.config}"' 'XDG_CONFIG_HOME="/etc"' \
         --replace 'sort -k 1,1 "''$DB" -o "''$DB"' '[[ -w "''$DB" ]] && sort -k 1,1 "''$DB" -o "''$DB"'
     '';
   });
