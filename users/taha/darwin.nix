@@ -34,6 +34,7 @@ rec {
       ]
       ++ (with inputs.self.homeModules; [
         cnf
+        colima
         delta
         fastfetch
         fish

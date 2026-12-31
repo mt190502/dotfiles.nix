@@ -5,7 +5,6 @@
   primaryUser = "taha";
   users = [ "taha" ];
   modules = [
-    "docker"
     "fontconfig"
     "homebrew"
     "ihtc"
