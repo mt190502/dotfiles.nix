@@ -1,0 +1,73 @@
+#!/bin/sh /etc/rc.common
+# Wi-Fi clients whose MAC has no static DHCP lease (a host entry in /etc/config/dhcp) can
+# only talk to the router itself: no internet, no other LAN or Wi-Fi device. Adding a
+# static lease, e.g. with LuCI's "Set Static", reloads this service via the dhcp trigger.
+# Traffic between clients of one radio only crosses the bridge (and these rules) when the
+# AP isolates them and the bridge hairpins it back; multicast_to_unicast on each wifi-iface
+# makes OpenWrt set up exactly that (see /etc/uci-defaults/60-wifi-hairpin).
+
+START=25
+USE_PROCD=1
+
+MARK=0x00100000
+
+registered_macs() {
+	uci -q show dhcp | sed -n "s/^dhcp\.[^.]*\.mac=//p" | tr -d "'" | tr ' ' '\n' |
+		grep -E '^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$' | tr 'A-F' 'a-f' | sort -u
+}
+
+apply_rules() {
+	local macs elements=""
+	macs="$(registered_macs | tr '\n' ',' | sed 's/,$//')"
+	[ -n "$macs" ] && elements="elements = { $macs }"
+	nft -f - <<EOF
+table bridge wifigate
+delete table bridge wifigate
+table bridge wifigate {
+	set registered {
+		type ether_addr
+		$elements
+	}
+	chain prerouting {
+		type filter hook prerouting priority -200; policy accept;
+		iifname "phy*" ether saddr != @registered meta mark set meta mark | $MARK
+	}
+	# Frames bridged to another port (LAN, the other radio, or hairpinned back to this one).
+	# The router's own traffic uses the input and output hooks and stays allowed.
+	chain forward {
+		type filter hook forward priority -200; policy accept;
+		iifname "phy*" ether saddr != @registered limit rate 6/minute burst 5 packets log prefix "wifigate unregistered lan: " level info
+		iifname "phy*" ether saddr != @registered counter drop
+		oifname "phy*" ether daddr & 01:00:00:00:00:00 == 00:00:00:00:00:00 ether daddr != @registered counter drop
+	}
+}
+table inet wifigate
+delete table inet wifigate
+table inet wifigate {
+	# Routed traffic (internet, or LAN hosts via the router); runs before fw4 accepts
+	# established connections, so access ends at once.
+	chain forward {
+		type filter hook forward priority -10; policy accept;
+		meta mark & $MARK == $MARK limit rate 6/minute burst 5 packets log prefix "wifigate unregistered: " level info
+		meta mark & $MARK == $MARK counter reject
+	}
+}
+EOF
+}
+
+start_service() {
+	apply_rules
+}
+
+reload_service() {
+	apply_rules
+}
+
+stop_service() {
+	nft delete table bridge wifigate 2>/dev/null
+	nft delete table inet wifigate 2>/dev/null
+}
+
+service_triggers() {
+	procd_add_reload_trigger dhcp
+}

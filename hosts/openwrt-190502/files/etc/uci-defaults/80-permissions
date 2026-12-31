@@ -1,0 +1,11 @@
+# The ImageBuilder copies files without their modes; restore them on first boot.
+chmod 600 /etc/config/dhcp /etc/config/dropbear /etc/config/https-dns-proxy \
+  /etc/config/network /etc/config/prometheus-node-exporter-lua /etc/config/system \
+  /etc/config/tang /etc/config/uhttpd /etc/config/wireless /etc/crontabs/root \
+  /etc/dropbear/authorized_keys /etc/dropbear/dropbear_*_host_key /etc/uhttpd.key
+if [ -d /usr/share/tang/db ]; then
+  chown -R tang:tang /usr/share/tang/db
+  chmod 440 /usr/share/tang/db/*.jwk
+fi
+chmod +x /etc/init.d/wifigate
+exit 0

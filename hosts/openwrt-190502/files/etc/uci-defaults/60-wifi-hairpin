@@ -1,0 +1,8 @@
+# Send traffic between clients of the same radio through the bridge so /etc/init.d/wifigate
+# can filter it: OpenWrt sets ap_isolate=1 and keeps bridge hairpin on for these interfaces.
+for section in $(uci -q show wireless | sed -n "s/^wireless\.\([^.=]*\)=wifi-iface$/\1/p"); do
+	[ "$(uci -q get "wireless.$section.mode")" = ap ] || continue
+	uci set "wireless.$section.multicast_to_unicast=1"
+done
+uci commit wireless
+exit 0

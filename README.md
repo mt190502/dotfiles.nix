@@ -48,6 +48,7 @@ A modular, cross-platform Nix configuration using flake-parts. Supports NixOS, m
 | [lenovo-thinkpad-e14-nixos-personal](./hosts/lenovo-thinkpad-e14-nixos-personal) | Laptop running a AMD Ryzen 5 7530U, 16GB of RAM and a AMD Barcelo Graphics      | ![image](./assets/lenovo-thinkpad-e14-nixos-personal.png) |
 | [macbook-m3-air-darwin-work](./hosts/macbook-m3-air-darwin-work)                 | MacBook Air M3 Workstation Setup with nix-darwin and home-manager               | ![image](./assets/macbook-m3-air-darwin-work.jpeg)        |
 | [msi-h510m-pro-nixos-personal](./hosts/msi-h510m-pro-nixos-personal)             | Desktop pc running a Intel i5-11400, 32GB of RAM and a MSI RX570 OC Edition 4GB | ![image](./assets/msi-h510m-pro-nixos-personal.png)       |
+| [openwrt-190502](./hosts/openwrt-190502)                                         | ASUS RT-AX53U router image built with the OpenWrt ImageBuilder                  | ![image](./assets/openwrt-190502.png)                     |
 | [pixel-10-pro-nixos-personal](./hosts/pixel-10-pro-nixos-personal)               | Google Pixel 10 Pro AVF Terminal running NixOS with headless configuration      | ![image](./assets/pixel-10-pro-nixos-personal.png)        |
 | [raspberry-pi-5-nixos-server](./hosts/raspberry-pi-5-nixos-server)               | Raspberry Pi 5 server running NixOS with headless configuration                 | ![image](./assets/raspberry-pi-5-nixos-server.png)        |
 | [zimaboard-832-nixos-server](./hosts/zimaboard-832-nixos-server)                 | ZimaBoard 832 server running NixOS with headless configuration                  | ![image](./assets/zimaboard-832-nixos-server.png)         |
@@ -71,7 +72,7 @@ Each host has `config.nix` defining:
 ```nix
 {
   stateVersion = "25.11";
-  platform = "nixos" | "darwin" | "home" | "rpi" | "avf";
+  platform = "nixos" | "darwin" | "home" | "rpi" | "avf" | "openwrt";
   arch = "x86_64-linux" | "aarch64-darwin" | "aarch64-linux";
   users = [ "taha" ];      # NixOS/Darwin only
   user = "taha";           # Home only
@@ -200,6 +201,29 @@ you can use the disko scripts to partition and format your disks.
     ```
 
     Note: You must change the username in the corresponding `hosts/<hostname>/home/` directory.
+
+</details>
+
+<details>
+  <summary>OpenWrt Images</summary>
+
+- Hosts with `platform = "openwrt"` are built into firmware images on `x86_64-linux`. In `hosts/YOUR_CONFIG/`:
+  - `config.nix` sets the device `profile`, extra `packages`, the `sshKeys` users from `users/keys.nix` and `extraFiles`, packages from `packages/` whose output is copied into the image.
+  - `uci/<package>.nix` lists the sections of `/etc/config/<package>` as Nix attrsets, rendered by `lib/uci.nix` (`_type`, optional `_name`, lists become `list` entries).
+  - `files/` holds other plain files for the image, and `secrets/` holds sops-encrypted files at their image path.
+
+- Build the image with an age key that can decrypt `secrets/` (defaults to `/etc/sops/age/keys.txt`). Options go after `--`; others are passed to `nix build`:
+
+  ```bash
+  export SOPS_AGE_KEY_FILE=~/.config/sops/age/keys.txt
+  nix run .#openwrt-190502              # --build: image in ./result
+  nix run .#openwrt-190502 -- --dry-run # copy to deployHost, check sha256 and sysupgrade -T, no flash
+  nix run .#openwrt-190502 -- --deploy  # same, then confirm and sysupgrade keeping settings
+  ```
+
+  The decrypted secrets are copied into the Nix store and the image, so do not push them to a binary cache, and remove them with `nix store delete` after flashing.
+
+- Edit a secret with `sops hosts/openwrt-190502/secrets/etc/config/wireless`.
 
 </details>
 
