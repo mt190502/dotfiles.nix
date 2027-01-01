@@ -33,7 +33,7 @@
     days = "397";
     key_type = "ec";
     bits = "2048";
-    ec_curve = "P-256";
+    ec_curve = "P-384";
     country = "ZZ";
     state = "Somewhere";
     location = "Unknown";
