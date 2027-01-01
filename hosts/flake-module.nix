@@ -223,9 +223,12 @@ let
     program = lib.getExe (
       pkgs.writeShellApplication {
         inherit name;
-        runtimeInputs = [
-          pkgs.openssh
-          pkgs.sops
+        excludeShellChecks = [ "SC2029" ];
+        runtimeInputs = with pkgs; [
+          git
+          jq
+          openssh
+          sops
         ];
         text = ''
           usage() {
@@ -235,6 +238,11 @@ let
             --build    decrypt the secrets and build the image into ./result (default)
             --dry-run  build, copy to ${cfg.deployHost} and check sha256 and sysupgrade -T, without flashing
             --deploy   like --dry-run, then ask and run sysupgrade keeping settings
+
+          The build first uses the locked nix-openwrt-imagebuilder. If downloads.openwrt.org has
+          changed an index since its last hash update, it refreshes this device's hashes in a local
+          clone (\$OPENWRT_IMAGEBUILDER_DIR, default ~/.cache/nix-openwrt-imagebuilder) and retries.
+          Passing --override-input openwrt-imagebuilder yourself disables that fallback.
           EOF
           }
 
@@ -267,7 +275,29 @@ let
             mkdir -p "$(dirname "$out")"
             sops --decrypt --input-type binary --output-type binary "$file" > "$out"
           done < <(find "$src" -type f -print0)
-          OPENWRT_SECRETS_DIR="$tmp" nix build --impure -L "$flake#${name}" "''${nix_args[@]}"
+          build() {
+            OPENWRT_SECRETS_DIR="$tmp" nix build --impure -L "$flake#${name}" "$@" 2>&1 | tee "$tmp/build.log"
+          }
+
+          if ! build "''${nix_args[@]}"; then
+            if [[ " ''${nix_args[*]} " == *" openwrt-imagebuilder "* ]] ||
+              ! grep -q 'hash mismatch in fixed-output derivation' "$tmp/build.log"; then
+              exit 1
+            fi
+            attr() { OPENWRT_SECRETS_DIR="$tmp" nix eval --impure --raw "$flake#${name}.config.$1"; }
+            release=$(attr release)
+            target=$(attr target)/$(attr variant)
+            ib="''${OPENWRT_IMAGEBUILDER_DIR:-''${XDG_CACHE_HOME:-$HOME/.cache}/nix-openwrt-imagebuilder}"
+            rev=$(nix flake metadata --json "$flake" | jq -r '.locks.nodes["openwrt-imagebuilder"].locked.rev')
+            echo "Stale upstream hashes; refreshing $release $target at ''${rev:0:7} in $ib" >&2
+            [ -d "$ib/.git" ] || git init --quiet "$ib"
+            git -C "$ib" fetch --quiet --depth 1 https://github.com/astro/nix-openwrt-imagebuilder "$rev"
+            git -C "$ib" reset --quiet --hard FETCH_HEAD
+            git -C "$ib" clean --quiet -fd cache
+            touch "$ib/cache/$release"
+            (cd "$ib" && nix run .#release2nix -- -Q "$release" "$target")
+            build --override-input openwrt-imagebuilder "git+file://$ib" "''${nix_args[@]}"
+          fi
 
           if [ "$mode" = build ]; then
             echo "The image and its secrets are in the Nix store; remove them with nix store delete after flashing." >&2
@@ -278,25 +308,26 @@ let
           image=$(echo result/*-squashfs-sysupgrade.bin)
           [ -f "$image" ] || { echo "No sysupgrade image in ./result" >&2; exit 1; }
           sum=$(sha256sum "$image" | cut -d" " -f1)
-
-          echo "Copying $(basename "$image") to $host:/tmp/fw.bin" >&2
-          ssh "$host" 'cat > /tmp/fw.bin' < "$image"
-          remote=$(ssh "$host" 'sha256sum /tmp/fw.bin' | cut -d" " -f1)
+          fw="/tmp/${name}-''${sum:0:12}-$$.bin"
+          on_router() { ssh "$host" "$@"; }
+          echo "Copying $(basename "$image") to $host:$fw" >&2
+          on_router "cat > $fw" < "$image"
+          remote=$(on_router "sha256sum $fw" | cut -d" " -f1)
           if [ "$remote" != "$sum" ]; then
             echo "Checksum mismatch after copy ($remote != $sum)" >&2
-            ssh "$host" 'rm -f /tmp/fw.bin'
+            on_router "rm -f $fw"
             exit 1
           fi
-          if ! ssh "$host" 'sysupgrade -T /tmp/fw.bin'; then
+          if ! on_router "sysupgrade -T $fw"; then
             echo "The router rejected the image" >&2
-            ssh "$host" 'rm -f /tmp/fw.bin'
+            on_router "rm -f $fw"
             exit 1
           fi
           echo "Router: $(ssh "$host" '. /etc/openwrt_release; echo "$DISTRIB_DESCRIPTION"')" >&2
           echo "Image:  $(basename "$image") sha256 $sum" >&2
 
           if [ "$mode" = dry-run ]; then
-            ssh "$host" 'rm -f /tmp/fw.bin'
+            on_router "rm -f $fw"
             echo "Dry run passed: the router accepts this image; nothing was flashed." >&2
             exit 0
           fi
@@ -306,12 +337,12 @@ let
             read -r -p "Flash it now, keeping settings? [y/N] " answer
           fi
           if [ "$answer" != y ] && [ "$answer" != Y ]; then
-            echo "Not flashing; removed /tmp/fw.bin from the router." >&2
-            ssh "$host" 'rm -f /tmp/fw.bin'
+            echo "Not flashing; removed $fw from the router." >&2
+            on_router "rm -f $fw"
             exit 1
           fi
 
-          ssh "$host" 'sysupgrade /tmp/fw.bin' || true
+          on_router "sysupgrade $fw" || true
           echo "Waiting for $host to come back..." >&2
           sleep 60
           for _ in $(seq 60); do

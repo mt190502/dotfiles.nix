@@ -221,6 +221,8 @@ you can use the disko scripts to partition and format your disks.
   nix run .#openwrt-190502 -- --deploy  # same, then confirm and sysupgrade keeping settings
   ```
 
+  If the build fails with a `hash mismatch` because downloads.openwrt.org regenerated a package index after the last upstream hash update, the app refreshes only this host's release and target in a local clone of the `flake.lock` revision (`$OPENWRT_IMAGEBUILDER_DIR`, default `~/.cache/nix-openwrt-imagebuilder`) and retries with `--override-input` (a `git+file` URL, so unchanged hashes reuse the cached build). Pass `--override-input openwrt-imagebuilder ...` yourself to skip that.
+
   The decrypted secrets are copied into the Nix store and the image, so do not push them to a binary cache, and remove them with `nix store delete` after flashing.
 
 - Edit a secret with `sops hosts/openwrt-190502/secrets/etc/config/wireless`.
