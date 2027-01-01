@@ -187,11 +187,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797949780,
-        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
+        "lastModified": 1798698284,
+        "narHash": "sha256-QAeC6HlmUwsCD/99BMtaN+iAP7cKx+dgJThEjwyKbn0=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
+        "rev": "8eca3aab851775a085ffac33064f23d25af1ae5d",
         "type": "github"
       },
       "original": {
@@ -208,11 +208,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795914780,
-        "narHash": "sha256-fQdo5PTczDt5lRzlDNl+8dGuiHkkqnI+72WXePHk4DM=",
+        "lastModified": 1798746414,
+        "narHash": "sha256-G2xfwm+Z9zhPF5YALhuWY1VVK06dpOF2MDfTXnQs13E=",
         "owner": "514-labs",
         "repo": "dnsglobe",
-        "rev": "56aed7dde6f02476698684b76daf5c2220cfbbaf",
+        "rev": "dad2d4483bcf62029981b51a0bb7cbedf42f9255",
         "type": "github"
       },
       "original": {
@@ -443,11 +443,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798557078,
-        "narHash": "sha256-XPuF1O8pJPhSQf6oWBFROy2AvwzpNk4UUcANKglFFGI=",
+        "lastModified": 1798732879,
+        "narHash": "sha256-KfJZkyUMtOu1ktSzQ5/lIkfHbPC+oCgNRpyiIbhRy8c=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "aa0a6b14241f00d344e1a56a9992a61be71b335a",
+        "rev": "0a8b6a3c81b1f10d5a1647229df97e0fbf57a421",
         "type": "github"
       },
       "original": {
@@ -632,11 +632,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798627441,
-        "narHash": "sha256-uL+VwtefSFGHFkQv2/jqwzHQB7WsnK2KZAVAA5dggV8=",
+        "lastModified": 1798703951,
+        "narHash": "sha256-nQAwnpTmcUIDa69zhFZA75nCjxIBDa08l4Eq1ZQAhQ0=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "02a9f7a576edafdffba565cbfd9fabf5996e88f6",
+        "rev": "32495c760d5d963a175b0048d9447612acc3574f",
         "type": "github"
       },
       "original": {
@@ -901,11 +901,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798621785,
-        "narHash": "sha256-1jZdLsenuY5nvU7+WCqmy65/XgqZNudenUdmkUj7R/0=",
+        "lastModified": 1798708126,
+        "narHash": "sha256-sT3h7y+LNJZb9RojEr6/eHUKUxtVo3RShpQ3IQosz60=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "dc0ed2f6afc305ab037ef68366c83e51af2ad3bf",
+        "rev": "a1f0647af3cee99ebb5588c72b326ec46437bd9f",
         "type": "github"
       },
       "original": {
@@ -1302,11 +1302,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798677940,
-        "narHash": "sha256-idySlAuCYwKS8gVrH/KVI4kdFYCQ03uC8dyzJQhaOWs=",
+        "lastModified": 1798715161,
+        "narHash": "sha256-lJBrRdmE9EdUTiXVzWsa2poVwGptMV9pAm6hW+Ui308=",
         "ref": "refs/heads/main",
-        "rev": "2590e8df929bf5ca77da5ee8fe2c2e83e3ac0077",
-        "revCount": 2573,
+        "rev": "38c08041460077fc08656467b6bf718b782ca3b0",
+        "revCount": 2576,
         "type": "git",
         "url": "https://src.krea.to/kreato/yazi"
       },
@@ -1322,11 +1322,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798610282,
-        "narHash": "sha256-VeInmUKUd3kCQIofBPwp7ed7Kuv+QEbJxGnee3+c4s4=",
+        "lastModified": 1798696741,
+        "narHash": "sha256-zwxLQD2sCFO+8TiOMzL4hudO/CfgBapCh73Z6xoWQXw=",
         "owner": "xeome",
         "repo": "zmem",
-        "rev": "2c1b18e1ef167afa9710d1a11ffea89dba6ef476",
+        "rev": "b5ff139a7babf3b946a58d402e63589756187e8f",
         "type": "github"
       },
       "original": {
