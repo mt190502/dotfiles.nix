@@ -40,6 +40,10 @@
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
+    flowmon = {
+      url = "github:mt190502/openwrt-flowmon";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ihtc = {
       url = "git+https://src.krea.to/kreato/ihtc";
       inputs.nixpkgs.follows = "nixpkgs";

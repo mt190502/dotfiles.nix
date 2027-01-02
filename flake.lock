@@ -401,6 +401,26 @@
         "type": "github"
       }
     },
+    "flowmon": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798902715,
+        "narHash": "sha256-Js5bIXk2RcoJK0Q0/zp42YDQ77K5ZVJ51hIPhj/LVa4=",
+        "owner": "mt190502",
+        "repo": "openwrt-flowmon",
+        "rev": "3631857f2f28191fe60ed2d0c8de0fd15ad2e4fa",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mt190502",
+        "repo": "openwrt-flowmon",
+        "type": "github"
+      }
+    },
     "fromYaml": {
       "flake": false,
       "locked": {
@@ -850,6 +870,7 @@
         "disko": "disko",
         "dnsglobe": "dnsglobe",
         "flake-parts": "flake-parts",
+        "flowmon": "flowmon",
         "home-manager": "home-manager",
         "ihtc": "ihtc",
         "lanzaboote": "lanzaboote",
