@@ -1,3 +1,5 @@
+{ inputs, ... }:
+
 {
   platform = "openwrt";
   profile = "asus_rt-ax53u";
@@ -35,7 +37,21 @@
     "unzip"
     "vim"
     "wakeonlan"
-  ];
+  ]
+  ++ inputs.flowmon.lib.openwrtPackages;
   disabledServices = [ ];
-  extraFiles = [ "zapret2-openwrt" ];
+  extraFiles = [
+    "zapret2-openwrt"
+    (
+      { pkgs, arch }:
+      inputs.flowmon.lib.openwrtFiles {
+        inherit pkgs;
+        byteOrder = inputs.flowmon.lib.byteOrder arch;
+        settings = {
+          alert_url = "http://192.168.1.200:30880/gotify_webhook";
+          alert_link = "http://192.168.1.200:30300/d/openwrt-flowmon";
+        };
+      }
+    )
+  ];
 }

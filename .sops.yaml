@@ -22,7 +22,7 @@ creation_rules:
           - *lenovo-thinkpad-e14-nixos-personal
           - *msi-h510m-pro-nixos-personal
           - *zimaboard-832-nixos-server
-  - path_regex: ^hosts/openwrt-190502/secrets/.*$
+  - path_regex: ^hosts/[^/]+/secrets/.*$
     key_groups:
       - age:
           - *lenovo-thinkpad-e14-nixos-personal

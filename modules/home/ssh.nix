@@ -19,7 +19,11 @@ let
           null
         else
           let
-            hostCfg = import cfgPath;
+            hostCfg =
+              let
+                cfg = import cfgPath;
+              in
+              if builtins.isFunction cfg then cfg { inherit inputs; } else cfg;
             netMod = import netPath;
             netCfg = if builtins.isFunction netMod then netMod { inherit lib; } else netMod;
             hostName = netCfg.networking.hostName or null;

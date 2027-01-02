@@ -207,10 +207,10 @@ you can use the disko scripts to partition and format your disks.
 <details>
   <summary>OpenWrt Images</summary>
 
-- Hosts with `platform = "openwrt"` are built into firmware images on `x86_64-linux`. In `hosts/YOUR_CONFIG/`:
-  - `config.nix` sets the device `profile`, extra `packages`, the `sshKeys` users from `users/keys.nix` and `extraFiles`, packages from `packages/` whose output is copied into the image.
+- Hosts with `platform = "openwrt"` are built into firmware images on `x86_64-linux` by [lib/openwrt.nix](./lib/openwrt.nix), which documents every option. In `hosts/YOUR_CONFIG/`:
+  - `config.nix` sets the device `profile` (plus optional `release`, or `target`/`variant` when a profile matches several), extra `packages`, `disabledServices`, the `sshKeys` users from `users/keys.nix` and the `deployHost` used by `--dry-run`/`--deploy`. `extraFiles` lists trees copied into the image: names from `packages/`, derivations, or functions of `{ pkgs, arch }`. A `config.nix` written as `{ inputs, ... }: { ... }` can use flake inputs there, as `openwrt-190502` does for [flowmon](https://github.com/mt190502/openwrt-flowmon) (`flowmon.lib.openwrtPackages` and `flowmon.lib.openwrtFiles`).
   - `uci/<package>.nix` lists the sections of `/etc/config/<package>` as Nix attrsets, rendered by `lib/uci.nix` (`_type`, optional `_name`, lists become `list` entries).
-  - `files/` holds other plain files for the image, and `secrets/` holds sops-encrypted files at their image path.
+  - `files/` holds other plain files for the image, and `secrets/` holds sops-encrypted files at their image path (the `.sops.yaml` rule for `hosts/*/secrets` applies). All three directories are optional; a host without `secrets/` also builds with plain `nix build .#YOUR_CONFIG`.
 
 - Build the image with an age key that can decrypt `secrets/` (defaults to `/etc/sops/age/keys.txt`). Options go after `--`; others are passed to `nix build`:
 
@@ -221,7 +221,7 @@ you can use the disko scripts to partition and format your disks.
   nix run .#openwrt-190502 -- --deploy  # same, then confirm and sysupgrade keeping settings
   ```
 
-  If the build fails with a `hash mismatch` because downloads.openwrt.org regenerated a package index after the last upstream hash update, the app refreshes only this host's release and target in a local clone of the `flake.lock` revision (`$OPENWRT_IMAGEBUILDER_DIR`, default `~/.cache/nix-openwrt-imagebuilder`) and retries with `--override-input` (a `git+file` URL, so unchanged hashes reuse the cached build). Pass `--override-input openwrt-imagebuilder ...` yourself to skip that.
+  If the build fails with a `hash mismatch` because downloads.openwrt.org regenerated a package index after the last upstream hash update, the app refreshes only this host's release and target in a local clone of the `flake.lock` revision (`$OPENWRT_IMAGEBUILDER_DIR/YOUR_CONFIG`, default `~/.cache/openwrt-imagebuilder/YOUR_CONFIG`) and retries with `--override-input` (a `git+file` URL, so unchanged hashes reuse the cached build). Pass `--override-input openwrt-imagebuilder ...` yourself to skip that.
 
   The decrypted secrets are copied into the Nix store and the image, so do not push them to a binary cache, and remove them with `nix store delete` after flashing.
 
